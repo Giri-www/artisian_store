@@ -1,237 +1,539 @@
 {% extends "base/base.html" %}
 {% load humanize %}
 
-{% block title %}ArtisanBazaar – Authentic Indian Handicrafts, Sarees & Artisan Products{% endblock %}
+{% block title %}Artisan Store – Authentic Indian Handicrafts, Sarees & Artisan Products{% endblock %}
 
 {% block content %}
 
-<!-- ===== HERO SECTION ===== -->
-<section class="relative overflow-hidden bg-brand-dark" style="min-height: 70vh;">
-  <!-- Indian textile pattern background -->
-  <div class="absolute inset-0 pattern-overlay opacity-20"></div>
-  <div class="absolute inset-0"
-       style="background: linear-gradient(135deg, #1C1917 0%, #2D1B0E 40%, #1A6B3C 100%);">
+<!-- ═══════════════════════════════════════════
+   1. HERO — Cinematic full-viewport
+═══════════════════════════════════════════ -->
+<section class="relative overflow-hidden flex items-center justify-center" style="min-height: 92vh; background: linear-gradient(160deg, #1A0E08 0%, #2C1810 50%, #1A1208 100%);">
+  <div class="absolute inset-0 pattern-overlay opacity-100"></div>
+
+  <!-- Warm radial glows -->
+  <div class="absolute top-0 right-0 w-[700px] h-[700px] pointer-events-none opacity-25"
+       style="background: radial-gradient(circle, #C65D3B 0%, transparent 65%); transform: translate(25%, -25%);"></div>
+  <div class="absolute bottom-0 left-0 w-[500px] h-[500px] pointer-events-none opacity-15"
+       style="background: radial-gradient(circle, #D4AF37 0%, transparent 65%); transform: translate(-30%, 30%);"></div>
+
+  <div class="container-custom relative z-10 py-20 flex flex-col lg:flex-row items-center gap-14 w-full">
+
+    <!-- LEFT: Copy -->
+    <div class="flex-1 text-center lg:text-left max-w-xl mx-auto lg:mx-0">
+      <!-- Eyebrow -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border mb-8 animate-fade-up"
+           style="border-color: rgba(212,175,55,0.3); background: rgba(212,175,55,0.08);">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse-soft"></span>
+        <span class="text-xs font-semibold uppercase tracking-widest" style="color: #D4AF37;">500+ Artisans · 28 States of India</span>
+      </div>
+
+      <h1 class="font-display font-bold text-white mb-6 animate-fade-up delay-100"
+          style="font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.08; letter-spacing: -0.035em;">
+        The Soul of India,<br>
+        <span style="background: linear-gradient(135deg, #C65D3B, #D4AF37); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+          Crafted by Hand.
+        </span>
+      </h1>
+
+      <p class="text-base md:text-lg leading-relaxed mb-10 animate-fade-up delay-200" style="color: rgba(245,237,232,0.75); max-width: 480px; margin-left: auto; margin-right: auto;">
+        Discover authentic terracotta art, Bankura horses, handloom sarees, and wooden crafts — made by India's finest artisans and delivered to your door.
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mb-12 animate-fade-up delay-300">
+        <a href="{% url 'search:search' %}" class="btn-primary btn-lg">
+          Shop Now
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="{% url 'search:search' %}" class="btn btn-lg border-2 text-white transition-all"
+           style="border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.05);"
+           onmouseenter="this.style.borderColor='#C65D3B'; this.style.background='rgba(198,93,59,0.15)';"
+           onmouseleave="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.background='rgba(255,255,255,0.05)';">
+          Explore All
+        </a>
+      </div>
+
+      <!-- Trust signals -->
+      <div class="flex flex-wrap justify-center lg:justify-start gap-3 animate-fade-up delay-400">
+        <div class="glass text-white/70 text-xs font-medium px-3 py-2 rounded-xl flex items-center gap-2">
+          <svg class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          100% Handmade
+        </div>
+        <div class="glass text-white/70 text-xs font-medium px-3 py-2 rounded-xl flex items-center gap-2">
+          <svg class="w-3.5 h-3.5 text-blue-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+          Free Shipping ₹499+
+        </div>
+        <div class="glass text-white/70 text-xs font-medium px-3 py-2 rounded-xl flex items-center gap-2">
+          <svg class="w-3.5 h-3.5 text-amber-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          Secure Payments
+        </div>
+        <div class="glass text-white/70 text-xs font-medium px-3 py-2 rounded-xl flex items-center gap-2">
+          <svg class="w-3.5 h-3.5 text-rose-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Easy Returns
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Product mosaic -->
+    <div class="hidden lg:grid grid-cols-2 gap-3 flex-shrink-0 w-[440px] animate-fade-up delay-200">
+      {% for product in featured_products|slice:":4" %}
+      <a href="{{ product.get_absolute_url }}"
+         class="group relative overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1"
+         style="aspect-ratio: 1/1; border-color: rgba(255,255,255,0.1); background: rgba(255,255,255,0.05);"
+         onmouseenter="this.style.borderColor='rgba(198,93,59,0.5)';"
+         onmouseleave="this.style.borderColor='rgba(255,255,255,0.1)';">
+        {% with img=product.primary_image %}
+        {% if img %}
+        <img src="{{ img.thumbnail.url }}" alt="{{ product.name }}"
+             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-108" loading="eager">
+        {% else %}
+        <div class="w-full h-full flex items-center justify-center"
+             style="background: linear-gradient(135deg, rgba(198,93,59,0.2), rgba(212,175,55,0.15));">
+          <span class="text-4xl opacity-40">🏺</span>
+        </div>
+        {% endif %}
+        {% endwith %}
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+          <p class="text-white text-xs font-semibold line-clamp-1">{{ product.name }}</p>
+          <p class="text-amber-300 text-xs font-bold mt-0.5">₹{{ product.sale_price|intcomma }}</p>
+        </div>
+      </a>
+      {% empty %}
+      {% for placeholder in "1234" %}
+      <div class="rounded-2xl flex items-center justify-center border" style="aspect-ratio:1/1; border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.04);">
+        <span class="text-5xl opacity-30">🏺</span>
+      </div>
+      {% endfor %}
+      {% endfor %}
+    </div>
   </div>
 
-  <div class="container-custom relative z-10 py-20 md:py-28 flex flex-col items-start justify-center min-h-[70vh]">
-    <span class="badge badge-accent mb-4 animate-fade-in">✦ 1000+ Handcrafted Products</span>
-    <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 max-w-2xl animate-slide-up">
-      The Soul of India,<br>
-      <span class="text-primary">Crafted by Hand.</span>
-    </h1>
-    <p class="text-gray-300 text-lg md:text-xl mb-8 max-w-xl leading-relaxed animate-fade-in">
-      Discover authentic sarees, terracotta, jewellery, and handloom textiles — made by India's finest artisans, delivered to your door.
-    </p>
-    <div class="flex flex-col sm:flex-row gap-3 animate-slide-up">
-      <a href="/products/category/handicrafts/" class="btn-primary btn-lg">Shop Handicrafts</a>
-      <a href="{% url 'search:search' %}" class="btn-outline btn-lg border-white/30 text-white hover:border-primary">Explore All</a>
-    </div>
-    <!-- Trust signals -->
-    <div class="flex flex-wrap gap-6 mt-10 text-sm text-gray-400">
-      <span class="flex items-center gap-1.5">
-        <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-        100% Handmade
-      </span>
-      <span class="flex items-center gap-1.5">
-        <svg class="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
-        Free Shipping ₹499+
-      </span>
-      <span class="flex items-center gap-1.5">
-        <svg class="w-4 h-4 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-        Secure Payments
-      </span>
+  <!-- Scroll cue -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-float" style="color: rgba(255,255,255,0.3);">
+    <span class="text-[10px] font-semibold uppercase tracking-[0.2em]">Scroll</span>
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+   2. STATS STRIP
+═══════════════════════════════════════════ -->
+<section style="background: linear-gradient(135deg, #C65D3B, #A64A2A);">
+  <div class="container-custom">
+    <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/15 divide-y md:divide-y-0">
+      <div class="flex flex-col items-center text-center py-7 px-4">
+        <span class="stat-number text-3xl md:text-4xl text-white">500+</span>
+        <span class="text-xs font-semibold uppercase tracking-widest mt-1.5 text-white/65">Artisan Makers</span>
+      </div>
+      <div class="flex flex-col items-center text-center py-7 px-4">
+        <span class="stat-number text-3xl md:text-4xl text-white">28</span>
+        <span class="text-xs font-semibold uppercase tracking-widest mt-1.5 text-white/65">Indian States</span>
+      </div>
+      <div class="flex flex-col items-center text-center py-7 px-4">
+        <span class="stat-number text-3xl md:text-4xl text-white">10k+</span>
+        <span class="text-xs font-semibold uppercase tracking-widest mt-1.5 text-white/65">Happy Customers</span>
+      </div>
+      <div class="flex flex-col items-center text-center py-7 px-4">
+        <span class="stat-number text-3xl md:text-4xl text-white">4.8★</span>
+        <span class="text-xs font-semibold uppercase tracking-widest mt-1.5 text-white/65">Avg. Rating</span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== CATEGORY SHOWCASE ===== -->
-<section class="container-custom py-14">
-  <div class="flex items-center justify-between mb-8">
-    <div>
-      <h2 class="section-title">Shop by Category</h2>
-      <p class="section-subtitle">Explore curated collections from India's craft traditions</p>
-    </div>
+
+<!-- ═══════════════════════════════════════════
+   3. CATEGORY SHOWCASE — Editorial grid
+═══════════════════════════════════════════ -->
+<section class="container-custom py-20">
+  <div class="text-center mb-12">
+    <span class="section-eyebrow">Browse by Craft</span>
+    <h2 class="section-title">Shop by Category</h2>
+    <p class="section-subtitle mx-auto">Explore curated collections from India's richest craft traditions</p>
   </div>
 
-  <!-- Horizontal scroll on mobile, grid on desktop -->
-  <div class="scroll-snap-x md:grid md:grid-cols-3 lg:grid-cols-6 gap-4 pb-0">
-    {% for category in nav_categories %}
+  <!-- Desktop: editorial asymmetric grid -->
+  <div class="hidden md:grid grid-cols-3 grid-rows-2 gap-4" style="height: 600px;">
+    <!-- Large feature (row-span-2) -->
+    {% with category=nav_categories.0 %}
+    {% if category %}
     <a href="{{ category.get_absolute_url }}"
-       class="scroll-snap-item flex-shrink-0 w-32 md:w-auto group text-center">
-      <div class="w-full aspect-square rounded-2xl overflow-hidden bg-primary-light mb-3 transition-all duration-300 group-hover:shadow-card-hover group-hover:-translate-y-1">
-        {% if category.image %}
-        <img src="{{ category.image.url }}" alt="{{ category.name }}"
-             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-             loading="lazy" width="200" height="200">
-        {% else %}
-        <div class="w-full h-full flex items-center justify-center">
-          <span class="text-4xl">🎨</span>
-        </div>
-        {% endif %}
+       class="category-card col-span-1 row-span-2"
+       style="background: linear-gradient(135deg, #FAE8E0, #F5DDD3);">
+      {% if category.image %}
+      <img src="{{ category.image.url }}" alt="{{ category.name }}" class="w-full h-full object-cover transition-transform duration-600 group-hover:scale-105">
+      {% else %}
+      <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary-light to-accent-light">
+        <span class="text-8xl opacity-60">🏺</span>
       </div>
-      <p class="text-sm font-medium text-brand-dark group-hover:text-primary transition-colors">{{ category.name }}</p>
+      {% endif %}
+      <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(44,24,16,0.8) 0%, transparent 50%);"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-6">
+        <span class="text-xs font-bold uppercase tracking-widest mb-2 block" style="color: #D4AF37;">Featured</span>
+        <h3 class="font-display font-bold text-2xl text-white mb-2" style="letter-spacing: -0.03em;">{{ category.name }}</h3>
+        <span class="inline-flex items-center gap-1 text-sm font-semibold text-white/80 hover:text-white transition-colors">
+          Shop now
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </span>
+      </div>
+    </a>
+    {% endif %}
+    {% endwith %}
+
+    <!-- Remaining in 2x2 grid -->
+    {% for category in nav_categories|slice:"1:5" %}
+    <a href="{{ category.get_absolute_url }}" class="category-card group" style="min-height: 0;">
+      {% if category.image %}
+      <img src="{{ category.image.url }}" alt="{{ category.name }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-108" loading="lazy">
+      {% else %}
+      <div class="w-full h-full flex items-center justify-center" style="background: linear-gradient(135deg, #FAE8E0, #FBF5DC);">
+        <span class="text-5xl opacity-60">🎨</span>
+      </div>
+      {% endif %}
+      <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(44,24,16,0.75) 0%, transparent 55%);"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-4">
+        <h3 class="font-semibold text-white text-sm mb-1">{{ category.name }}</h3>
+        <span class="text-white/60 text-xs flex items-center gap-1 group-hover:text-white transition-colors">
+          Shop now
+          <svg class="w-3 h-3 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <!-- Mobile: horizontal scroll -->
+  <div class="md:hidden scroll-snap-x">
+    {% for category in nav_categories %}
+    <a href="{{ category.get_absolute_url }}" class="scroll-snap-item category-card w-40 flex-shrink-0" style="aspect-ratio: 3/4;">
+      {% if category.image %}
+      <img src="{{ category.image.url }}" alt="{{ category.name }}" class="w-full h-full object-cover" loading="lazy">
+      {% else %}
+      <div class="w-full h-full flex items-center justify-center" style="background: linear-gradient(135deg, #FAE8E0, #FBF5DC);">
+        <span class="text-5xl opacity-60">🎨</span>
+      </div>
+      {% endif %}
+      <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(44,24,16,0.75) 0%, transparent 55%);"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-4">
+        <h3 class="font-semibold text-white text-sm">{{ category.name }}</h3>
+      </div>
     </a>
     {% endfor %}
   </div>
 </section>
 
-<!-- ===== FEATURED PRODUCTS ===== -->
+
+<!-- ═══════════════════════════════════════════
+   4. FEATURED COLLECTION SLIDER (Swiper)
+═══════════════════════════════════════════ -->
 {% if featured_products %}
-<section class="container-custom py-10">
-  <div class="flex items-center justify-between mb-8">
-    <div>
-      <h2 class="section-title">Handpicked for You</h2>
-      <p class="section-subtitle">Curated by our artisan curation team</p>
-    </div>
-    <a href="{% url 'search:search' %}" class="hidden md:block text-sm font-medium text-primary hover:underline">View all →</a>
-  </div>
-  <div class="product-grid">
-    {% for product in featured_products %}
-    {% include "components/product_card.html" with product=product %}
-    {% endfor %}
-  </div>
-</section>
-{% endif %}
-
-<!-- ===== ARTISAN SPOTLIGHT ===== -->
-{% if featured_artisans %}
-<section class="bg-secondary-light py-14">
+<section class="py-20" style="background: var(--bg-alt);">
   <div class="container-custom">
-    <div class="text-center mb-10">
-      <h2 class="section-title">Story Behind the Craft</h2>
-      <p class="section-subtitle">Meet the artisans who bring centuries of tradition to your home</p>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {% for artisan in featured_artisans %}
-      <a href="{{ artisan.get_absolute_url }}"
-         class="card group hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 overflow-hidden p-0">
-        <div class="aspect-[4/3] overflow-hidden">
-          {% if artisan.photo %}
-          <img src="{{ artisan.photo.url }}" alt="{{ artisan.name }}"
-               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-               loading="lazy" width="400" height="300">
-          {% else %}
-          <div class="w-full h-full bg-gradient-to-br from-secondary-light to-accent-light flex items-center justify-center">
-            <span class="text-6xl">👨‍🎨</span>
-          </div>
-          {% endif %}
-        </div>
-        <div class="p-5">
-          <span class="badge badge-secondary mb-2">{{ artisan.craft_type }}</span>
-          <h3 class="font-display font-semibold text-lg text-brand-dark mb-1">{{ artisan.name }}</h3>
-          <p class="text-sm text-brand-muted flex items-center gap-1">
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            {{ artisan.city }}, {{ artisan.state }}
-          </p>
-          <p class="text-sm text-brand-muted mt-2 line-clamp-2">{{ artisan.bio }}</p>
-        </div>
+    <div class="flex items-end justify-between mb-10">
+      <div>
+        <span class="section-eyebrow">Curated for You</span>
+        <h2 class="section-title">Handpicked Collection</h2>
+        <p class="section-subtitle">Chosen by our artisan curation team</p>
+      </div>
+      <a href="{% url 'search:search' %}" class="btn-outline btn-sm hidden md:inline-flex">
+        View All
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
       </a>
-      {% endfor %}
+    </div>
+
+    <!-- Swiper -->
+    <div class="swiper featured-swiper" x-data>
+      <div class="swiper-wrapper pb-4">
+        {% for product in featured_products %}
+        <div class="swiper-slide" style="width: 280px;">
+          {% include "components/product_card.html" with product=product %}
+        </div>
+        {% endfor %}
+      </div>
+      <div class="swiper-pagination mt-6" style="position: static;"></div>
     </div>
   </div>
 </section>
 {% endif %}
 
-<!-- ===== NEW ARRIVALS ===== -->
-{% if new_arrivals %}
-<section class="container-custom py-14">
-  <div class="flex items-center justify-between mb-8">
-    <div>
-      <h2 class="section-title">New Arrivals</h2>
-      <p class="section-subtitle">Fresh from the artisan's workshop</p>
-    </div>
-    <a href="{% url 'search:search' %}?new=1" class="hidden md:block text-sm font-medium text-primary hover:underline">View all →</a>
-  </div>
-  <!-- Horizontal scroll -->
-  <div class="scroll-snap-x">
-    {% for product in new_arrivals %}
-    <div class="scroll-snap-item w-48 sm:w-56">
-      {% include "components/product_card.html" with product=product %}
-    </div>
-    {% endfor %}
-  </div>
-</section>
-{% endif %}
 
-<!-- ===== FESTIVE BANNER ===== -->
-<section class="container-custom py-8">
-  <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-accent to-primary p-8 md:p-12 pattern-overlay">
-    <div class="relative z-10">
-      <span class="badge bg-white/20 text-white mb-3">Limited Time Offer</span>
-      <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-3">
-        Festive Season Sale
-      </h2>
-      <p class="text-white/80 mb-6 max-w-md">
-        Up to 40% off on handloom sarees, terracotta, and festive jewellery. Authentic. Artisan-made.
-      </p>
-      <a href="{% url 'search:search' %}?sale=1" class="btn bg-white text-primary hover:bg-primary-light font-semibold">
-        Shop Festive Collection
-      </a>
-    </div>
-    <div class="absolute right-8 top-1/2 -translate-y-1/2 text-8xl opacity-20 hidden md:block">
-        🪔
-    </div>
-  </div>
-</section>
-
-<!-- ===== BESTSELLERS ===== -->
+<!-- ═══════════════════════════════════════════
+   5. BESTSELLERS GRID
+═══════════════════════════════════════════ -->
 {% if bestsellers %}
-<section class="container-custom py-10">
-  <div class="flex items-center justify-between mb-8">
+<section class="container-custom py-20">
+  <div class="flex items-end justify-between mb-10">
     <div>
+      <span class="section-eyebrow">Top Picks</span>
       <h2 class="section-title">Customer Favourites</h2>
-      <p class="section-subtitle">Loved by thousands of art enthusiasts</p>
+      <p class="section-subtitle">Loved by thousands across India</p>
     </div>
+    <a href="{% url 'search:search' %}" class="btn-outline btn-sm hidden md:inline-flex">
+      View All
+      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+    </a>
   </div>
   <div class="product-grid">
     {% for product in bestsellers %}
     {% include "components/product_card.html" with product=product %}
     {% endfor %}
   </div>
+  <div class="mt-8 text-center md:hidden">
+    <a href="{% url 'search:search' %}" class="btn-outline">View all products</a>
+  </div>
 </section>
 {% endif %}
 
-<!-- ===== TESTIMONIALS ===== -->
-<section class="bg-brand-bg border-y border-brand-border py-14">
-  <div class="container-custom">
-    <h2 class="section-title text-center mb-2">What Our Customers Say</h2>
-    <p class="section-subtitle text-center mb-10">Real stories from real art lovers</p>
+
+<!-- ═══════════════════════════════════════════
+   6. ARTISAN STORIES — Editorial dark
+═══════════════════════════════════════════ -->
+{% if featured_artisans %}
+<section class="relative overflow-hidden py-24"
+         style="background: linear-gradient(160deg, #1A0E08 0%, #2C1810 60%, #1A1208 100%);">
+  <div class="absolute inset-0 pattern-overlay"></div>
+  <div class="absolute top-0 right-0 w-96 h-96 pointer-events-none opacity-15"
+       style="background: radial-gradient(circle, #D4AF37 0%, transparent 70%); transform: translate(30%, -30%);"></div>
+
+  <div class="container-custom relative z-10">
+    <div class="text-center mb-14">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest mb-4" style="color: #D4AF37;">The People Behind</span>
+      <h2 class="font-display font-bold text-white mb-4"
+          style="font-size: clamp(1.75rem, 3.5vw, 2.75rem); letter-spacing: -0.03em;">
+        Stories Behind the Craft
+      </h2>
+      <p class="text-white/50 max-w-lg mx-auto">Every piece carries a story — of skill, tradition, and the artisan who made it</p>
+    </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {% for testimonial in testimonials|default:"" %}
-      <div class="card">
-        <div class="flex gap-0.5 mb-3">
-          {% for _ in "12345" %}<svg class="w-4 h-4 star-filled" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>{% endfor %}
+      {% for artisan in featured_artisans %}
+      <a href="{{ artisan.get_absolute_url }}"
+         class="group relative overflow-hidden rounded-3xl border transition-all duration-400 hover:-translate-y-2"
+         style="border-color: rgba(255,255,255,0.08); box-shadow: 0 8px 32px rgba(0,0,0,0.3);"
+         onmouseenter="this.style.borderColor='rgba(212,175,55,0.3)';"
+         onmouseleave="this.style.borderColor='rgba(255,255,255,0.08)';">
+        <div class="overflow-hidden" style="aspect-ratio: 4/5;">
+          {% if artisan.photo %}
+          <img src="{{ artisan.photo.url }}" alt="{{ artisan.name }}"
+               class="w-full h-full object-cover transition-transform duration-600 group-hover:scale-105"
+               loading="lazy" width="400" height="500">
+          {% else %}
+          <div class="w-full h-full flex items-center justify-center"
+               style="background: linear-gradient(135deg, rgba(198,93,59,0.25), rgba(212,175,55,0.15));">
+            <span class="text-7xl opacity-40">👨‍🎨</span>
+          </div>
+          {% endif %}
         </div>
-        <p class="text-sm text-brand-muted italic mb-4">{{ testimonial.body }}</p>
-        <p class="text-sm font-semibold text-brand-dark">{{ testimonial.user }}</p>
-      </div>
-      {% empty %}
-      <!-- Static testimonials as fallback -->
-      <div class="card">
-        <div class="flex gap-0.5 mb-3">
-          {% for _ in "12345" %}<svg class="w-4 h-4 star-filled" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>{% endfor %}
+        <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(26,14,8,0.95) 0%, rgba(26,14,8,0.3) 50%, transparent 100%);"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold mb-3"
+                style="background: rgba(212,175,55,0.2); color: #D4AF37; border: 1px solid rgba(212,175,55,0.3);">
+            {{ artisan.craft_type }}
+          </span>
+          <h3 class="font-display font-bold text-xl text-white mb-1" style="letter-spacing: -0.02em;">{{ artisan.name }}</h3>
+          <p class="text-white/50 text-sm flex items-center gap-1.5 mb-3">
+            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+            {{ artisan.city }}, {{ artisan.state }}
+          </p>
+          <p class="text-white/40 text-sm line-clamp-2 mb-4">{{ artisan.bio }}</p>
+          <span class="flex items-center gap-2 text-white/50 text-xs font-semibold group-hover:text-white transition-colors">
+            View their work
+            <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </span>
         </div>
-        <p class="text-sm text-brand-muted italic mb-4">"The Madhubani painting I ordered is absolutely stunning. You can feel the love and tradition in every stroke. Will definitely order again!"</p>
-        <p class="text-sm font-semibold text-brand-dark">Priya S., Mumbai</p>
-      </div>
-      <div class="card">
-        <div class="flex gap-0.5 mb-3">
-          {% for _ in "12345" %}<svg class="w-4 h-4 star-filled" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>{% endfor %}
-        </div>
-        <p class="text-sm text-brand-muted italic mb-4">"Gifted a Kerala Kasavu saree to my mother. She was overjoyed! The quality is exceptional and packaging was perfect."</p>
-        <p class="text-sm font-semibold text-brand-dark">Anand K., Bangalore</p>
-      </div>
-      <div class="card">
-        <div class="flex gap-0.5 mb-3">
-          {% for _ in "12345" %}<svg class="w-4 h-4 star-filled" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>{% endfor %}
-        </div>
-        <p class="text-sm text-brand-muted italic mb-4">"Terracotta home decor pieces arrived well-packed and look gorgeous in our living room. Supporting artisans has never felt this good!"</p>
-        <p class="text-sm font-semibold text-brand-dark">Meenakshi R., Chennai</p>
-      </div>
+      </a>
       {% endfor %}
     </div>
   </div>
 </section>
+{% endif %}
 
+
+<!-- ═══════════════════════════════════════════
+   7. NEW ARRIVALS SLIDER
+═══════════════════════════════════════════ -->
+{% if new_arrivals %}
+<section class="container-custom py-20">
+  <div class="flex items-end justify-between mb-10">
+    <div>
+      <span class="section-eyebrow">Just Dropped</span>
+      <h2 class="section-title">New Arrivals</h2>
+      <p class="section-subtitle">Fresh from the artisan's workshop</p>
+    </div>
+    <a href="{% url 'search:search' %}?new=1" class="btn-outline btn-sm hidden md:inline-flex">View All</a>
+  </div>
+  <div class="swiper new-arrivals-swiper">
+    <div class="swiper-wrapper pb-4">
+      {% for product in new_arrivals %}
+      <div class="swiper-slide" style="width: 240px;">
+        {% include "components/product_card.html" with product=product %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="swiper-button-prev !text-primary !w-10 !h-10 rounded-xl !bg-white shadow-card" style="--swiper-navigation-size: 18px;"></div>
+    <div class="swiper-button-next !text-primary !w-10 !h-10 rounded-xl !bg-white shadow-card" style="--swiper-navigation-size: 18px;"></div>
+  </div>
+</section>
+{% endif %}
+
+
+<!-- ═══════════════════════════════════════════
+   8. FESTIVE PROMO BANNER
+═══════════════════════════════════════════ -->
+<section class="container-custom py-10">
+  <div class="relative overflow-hidden rounded-4xl pattern-overlay"
+       style="background: linear-gradient(135deg, #D4AF37 0%, #C65D3B 60%, #A64A2A 100%);">
+    <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full opacity-20" style="background: rgba(255,255,255,0.4);"></div>
+    <div class="absolute -bottom-12 -left-12 w-48 h-48 rounded-full opacity-15" style="background: rgba(255,255,255,0.4);"></div>
+    <div class="relative z-10 flex flex-col md:flex-row items-center gap-8 p-8 md:p-12">
+      <div class="flex-1 text-center md:text-left">
+        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider mb-5">
+          <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+          Limited Time Offer
+        </span>
+        <h2 class="font-display font-bold text-white mb-4"
+            style="font-size: clamp(1.6rem, 3.5vw, 2.5rem); letter-spacing: -0.03em;">
+          Festive Season Sale
+        </h2>
+        <p class="text-white/80 mb-7 text-base leading-relaxed max-w-md">
+          Up to 40% off on handloom sarees, terracotta, and festive jewellery. Authentic. Artisan-made.
+        </p>
+        <a href="{% url 'search:search' %}?sale=1" class="btn-white btn-lg inline-flex">
+          Shop Festive Collection
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+      <div class="text-8xl md:text-[9rem] animate-float select-none" aria-hidden="true">🪔</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+   9. TESTIMONIALS (Swiper)
+═══════════════════════════════════════════ -->
+<section class="py-20" style="background: var(--bg-alt);">
+  <div class="container-custom">
+    <div class="text-center mb-12">
+      <span class="section-eyebrow">Social Proof</span>
+      <h2 class="section-title">What Our Customers Say</h2>
+      <p class="section-subtitle mx-auto">Real stories from art lovers across India</p>
+    </div>
+
+    <div class="swiper testimonials-swiper">
+      <div class="swiper-wrapper pb-10">
+        {% for testimonial in testimonials|default:"" %}
+        <div class="swiper-slide h-auto">
+          <div class="card-hover h-full">
+            <div class="w-10 h-10 rounded-2xl flex items-center justify-center mb-5" style="background: var(--terra-light);">
+              <svg class="w-5 h-5" style="color: var(--terra);" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+            </div>
+            <div class="flex gap-0.5 mb-4">{% for _ in "12345" %}<svg class="w-4 h-4 star-filled" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>{% endfor %}</div>
+            <p class="text-sm leading-relaxed mb-6" style="color: var(--muted);">"{{ testimonial.body }}"</p>
+            <div class="flex items-center gap-3 pt-4" style="border-top: 1px solid var(--border);">
+              <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0" style="background: linear-gradient(135deg, #C65D3B, #A64A2A);">{{ testimonial.user|first|upper }}</div>
+              <div>
+                <p class="text-sm font-bold" style="color: var(--brown);">{{ testimonial.user }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <!-- Static fallback -->
+        <div class="swiper-slide h-auto">
+          <div class="card-hover h-full">
+            <div class="w-10 h-10 rounded-2xl flex items-center justify-center mb-5" style="background: var(--terra-light);"><svg class="w-5 h-5" style="color: var(--terra);" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg></div>
+            <div class="flex gap-0.5 mb-4">{% for _ in "12345" %}<svg class="w-4 h-4 star-filled" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>{% endfor %}</div>
+            <p class="text-sm leading-relaxed mb-6" style="color: var(--muted);">"The Madhubani painting I ordered is absolutely stunning. You can feel the love and tradition in every stroke. Will definitely order again!"</p>
+            <div class="flex items-center gap-3 pt-4" style="border-top: 1px solid var(--border);"><div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0" style="background: linear-gradient(135deg, #C65D3B, #A64A2A);">P</div><div><p class="text-sm font-bold" style="color: var(--brown);">Priya S.</p><p class="text-xs" style="color: var(--muted);">Mumbai</p></div></div>
+          </div>
+        </div>
+        <div class="swiper-slide h-auto">
+          <div class="card-hover h-full">
+            <div class="w-10 h-10 rounded-2xl flex items-center justify-center mb-5" style="background: #EDE5E0;"><svg class="w-5 h-5" style="color: #4A342A;" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg></div>
+            <div class="flex gap-0.5 mb-4">{% for _ in "12345" %}<svg class="w-4 h-4 star-filled" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>{% endfor %}</div>
+            <p class="text-sm leading-relaxed mb-6" style="color: var(--muted);">"Gifted a Kerala Kasavu saree to my mother. She was overjoyed! The quality is exceptional and packaging was absolutely perfect."</p>
+            <div class="flex items-center gap-3 pt-4" style="border-top: 1px solid var(--border);"><div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0" style="background: linear-gradient(135deg, #4A342A, #2a1a15);">A</div><div><p class="text-sm font-bold" style="color: var(--brown);">Anand K.</p><p class="text-xs" style="color: var(--muted);">Bangalore</p></div></div>
+          </div>
+        </div>
+        <div class="swiper-slide h-auto">
+          <div class="card-hover h-full">
+            <div class="w-10 h-10 rounded-2xl flex items-center justify-center mb-5" style="background: #FBF5DC;"><svg class="w-5 h-5" style="color: #D4AF37;" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg></div>
+            <div class="flex gap-0.5 mb-4">{% for _ in "12345" %}<svg class="w-4 h-4 star-filled" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>{% endfor %}</div>
+            <p class="text-sm leading-relaxed mb-6" style="color: var(--muted);">"Terracotta home decor pieces arrived well-packed and look gorgeous in our living room. Supporting artisans has never felt this good!"</p>
+            <div class="flex items-center gap-3 pt-4" style="border-top: 1px solid var(--border);"><div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0" style="background: linear-gradient(135deg, #D4AF37, #B8962E);">M</div><div><p class="text-sm font-bold" style="color: var(--brown);">Meenakshi R.</p><p class="text-xs" style="color: var(--muted);">Chennai</p></div></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="swiper-pagination" style="position: static; margin-top: 0;"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+   10. WHY ARTISAN STORE — Trust section
+═══════════════════════════════════════════ -->
+<section class="container-custom py-20">
+  <div class="text-center mb-14">
+    <span class="section-eyebrow">Our Promise</span>
+    <h2 class="section-title">Why Choose Artisan Store?</h2>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+    <div class="text-center p-6 rounded-3xl transition-all duration-300 hover:-translate-y-1" style="background: var(--bg-alt);">
+      <div class="text-4xl mb-4">🤝</div>
+      <h3 class="font-display font-semibold text-base mb-2" style="color: var(--brown);">Direct from Artisans</h3>
+      <p class="text-sm leading-relaxed" style="color: var(--muted);">No middlemen — we work directly with craftspeople</p>
+    </div>
+    <div class="text-center p-6 rounded-3xl transition-all duration-300 hover:-translate-y-1" style="background: var(--bg-alt);">
+      <div class="text-4xl mb-4">🛡️</div>
+      <h3 class="font-display font-semibold text-base mb-2" style="color: var(--brown);">Authenticity Guarantee</h3>
+      <p class="text-sm leading-relaxed" style="color: var(--muted);">Every product is verified handmade and genuine</p>
+    </div>
+    <div class="text-center p-6 rounded-3xl transition-all duration-300 hover:-translate-y-1" style="background: var(--bg-alt);">
+      <div class="text-4xl mb-4">🚚</div>
+      <h3 class="font-display font-semibold text-base mb-2" style="color: var(--brown);">Pan-India Delivery</h3>
+      <p class="text-sm leading-relaxed" style="color: var(--muted);">Fast and careful packaging to your doorstep</p>
+    </div>
+    <div class="text-center p-6 rounded-3xl transition-all duration-300 hover:-translate-y-1" style="background: var(--bg-alt);">
+      <div class="text-4xl mb-4">💚</div>
+      <h3 class="font-display font-semibold text-base mb-2" style="color: var(--brown);">Support Livelihoods</h3>
+      <p class="text-sm leading-relaxed" style="color: var(--muted);">Your purchase empowers artisan families</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Featured collection swiper
+  if (document.querySelector('.featured-swiper')) {
+    new Swiper('.featured-swiper', {
+      slidesPerView: 'auto', spaceBetween: 16, freeMode: true,
+      pagination: { el: '.featured-swiper .swiper-pagination', clickable: true },
+    });
+  }
+  // New arrivals
+  if (document.querySelector('.new-arrivals-swiper')) {
+    new Swiper('.new-arrivals-swiper', {
+      slidesPerView: 'auto', spaceBetween: 16, freeMode: true,
+      navigation: { nextEl: '.new-arrivals-swiper .swiper-button-next', prevEl: '.new-arrivals-swiper .swiper-button-prev' },
+    });
+  }
+  // Testimonials
+  if (document.querySelector('.testimonials-swiper')) {
+    new Swiper('.testimonials-swiper', {
+      slidesPerView: 1, spaceBetween: 24, loop: true, autoplay: { delay: 5000, disableOnInteraction: false },
+      breakpoints: { 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } },
+      pagination: { el: '.testimonials-swiper .swiper-pagination', clickable: true },
+    });
+  }
+});
+</script>
 {% endblock %}

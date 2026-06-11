@@ -1,72 +1,53 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" x-data="{ darkMode: localStorage.getItem('darkMode') === 'true' }"
+      :class="{ 'dark': darkMode }" x-init="$watch('darkMode', v => localStorage.setItem('darkMode', v))">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#E8592A">
+  <meta name="theme-color" content="#C65D3B">
 
   <!-- SEO -->
-  <title>{% block title %}ArtisanBazaar – Handcrafted Indian Artisan Products{% endblock %}</title>
-  <meta name="description" content="{% block meta_description %}Discover authentic handcrafted products from India's finest artisans. Sarees, terracotta, jewellery, home decor, and handloom textiles.{% endblock %}">
+  <title>{% block title %}Artisan Store – Handcrafted Indian Products{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Discover authentic handcrafted products from India's finest artisans. Terracotta, sarees, pottery, jewellery, and more.{% endblock %}">
   <meta name="robots" content="{% block robots %}index, follow{% endblock %}">
   <link rel="canonical" href="{% block canonical %}{{ request.build_absolute_uri }}{% endblock %}">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="{% block og_title %}ArtisanBazaar{% endblock %}">
-  <meta property="og:description" content="{% block og_description %}Handcrafted Indian artisan products{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}Artisan Store{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Authentic handcrafted Indian artisan products{% endblock %}">
   <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}/static/images/og-default.jpg{% endblock %}">
   <meta property="og:url" content="{{ request.build_absolute_uri }}">
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
-  <meta property="og:site_name" content="ArtisanBazaar">
+  <meta property="og:site_name" content="Artisan Store">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- CSRF for HTMX -->
+  <!-- CSRF -->
   <meta name="csrf-token" content="{{ csrf_token }}">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CDN fallback for local development when the CSS build is missing -->
+  <!-- Tailwind config for CDN fallback -->
   <script>
     window.tailwind = window.tailwind || {};
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            primary: {
-              DEFAULT: '#E8592A',
-              dark: '#C44820',
-              light: '#FCEEE8',
-              600: '#C44820'
-            },
-            secondary: {
-              DEFAULT: '#1A6B3C',
-              light: '#E8F5EE',
-              600: '#1A6B3C'
-            },
-            accent: {
-              DEFAULT: '#C9941A',
-              light: '#FDF4E3'
-            },
+            primary:   { DEFAULT: '#C65D3B', dark: '#A64A2A', light: '#FAE8E0' },
+            secondary: { DEFAULT: '#4A342A', light: '#EDE5E0' },
+            accent:    { DEFAULT: '#D4AF37', dark: '#B8962E', light: '#FBF5DC' },
             brand: {
-              bg: '#FAF8F5',
-              dark: '#1C1917',
-              border: '#E5E1DB',
-              'border-strong': '#C9C4BC',
-              muted: '#6B7280',
-              light: '#9CA3AF'
+              bg: '#FAF8F5', dark: '#2C1810', border: '#E8E2D9',
+              'border-strong': '#D0C6BA', muted: '#7A6A60', light: '#A89B93',
             }
           },
           fontFamily: {
             display: ['Playfair Display', 'Georgia', 'serif'],
-            body: ['Inter', 'system-ui', 'sans-serif']
-          },
-          boxShadow: {
-            card: '0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)',
-            'card-hover': '0 16px 40px rgba(0,0,0,0.12)',
-            dropdown: '0 10px 30px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.06)'
+            body:    ['Inter', 'system-ui', 'sans-serif'],
           }
         }
       }
@@ -74,117 +55,155 @@
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Main CSS -->
+  <!-- Compiled CSS -->
   <link rel="stylesheet" href="/static/css/main.css">
+
+  <!-- Swiper.js -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 
   <!-- HTMX -->
   <script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
   <!-- Alpine.js -->
   <script src="https://unpkg.com/alpinejs@3.13.10/dist/cdn.min.js" defer></script>
 
-  <!-- HTMX config: auto-include CSRF -->
+  <!-- CSRF for HTMX -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      document.body.addEventListener('htmx:configRequest', function (event) {
-        const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
-        event.detail.headers['X-CSRFToken'] = csrfToken;
+      document.body.addEventListener('htmx:configRequest', function (e) {
+        e.detail.headers['X-CSRFToken'] = document.querySelector('meta[name="csrf-token"]').content;
       });
     });
   </script>
 
   {% block extra_head %}{% endblock %}
 
-  <!-- JSON-LD Structured Data -->
+  <!-- JSON-LD -->
   {% block structured_data %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "ArtisanBazaar",
+    "name": "Artisan Store",
     "url": "{{ request.scheme }}://{{ request.get_host }}",
     "description": "Authentic handcrafted products by Indian artisans",
-    "sameAs": ["https://instagram.com/artisanbazaar", "https://facebook.com/artisanbazaar"]
+    "sameAs": ["https://instagram.com/artisanstore", "https://facebook.com/artisanstore"]
   }
   </script>
   {% endblock %}
 </head>
 
-<body class="font-body text-brand-dark bg-brand-bg antialiased"
+<body class="font-body bg-brand-bg dark:bg-[#1A0E08] text-brand-dark dark:text-[#F5EDE8] antialiased transition-colors duration-300"
       hx-boost="false"
-      x-data="{ mobileMenuOpen: false, cartDrawerOpen: false, searchOpen: false }">
+      x-data="{ mobileMenuOpen: false, cartDrawerOpen: false, searchOpen: false, searchQuery: '' }">
 
-  <!-- ========== HEADER ========== -->
+  <!-- ── Announcement Bar ── -->
   {% include "components/header.html" %}
 
-  <!-- ========== MESSAGES ========== -->
+  <!-- ── Toast Messages ── -->
   {% if messages %}
-  <div id="messages-container" class="fixed top-20 right-4 z-50 space-y-2 w-80">
+  <div id="messages-container" class="fixed top-24 right-4 z-[100] space-y-2 w-80">
     {% for message in messages %}
     <div class="toast toast-{{ message.tags }} animate-slide-up"
          x-data="{ show: true }"
          x-show="show"
-         x-init="setTimeout(() => show = false, 4000)"
+         x-init="setTimeout(() => show = false, 4500)"
          x-transition:leave="transition ease-in duration-300"
          x-transition:leave-start="opacity-100 translate-x-0"
          x-transition:leave-end="opacity-0 translate-x-4">
+      <svg class="w-4 h-4 flex-shrink-0 {% if 'error' in message.tags %}text-red-400{% else %}text-emerald-400{% endif %}" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+      </svg>
       <span>{{ message }}</span>
-      <button @click="show = false" class="ml-auto text-white/70 hover:text-white">
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      <button @click="show = false" class="ml-auto opacity-60 hover:opacity-100 flex items-center justify-center w-6 h-6">
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
     {% endfor %}
   </div>
   {% endif %}
 
-  <!-- ========== TOAST CONTAINER (HTMX) ========== -->
-  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 w-80"></div>
+  <!-- ── HTMX Toast Container ── -->
+  <div id="toast-container" class="fixed bottom-24 md:bottom-4 right-4 z-[100] space-y-2 w-80 pointer-events-none"></div>
 
-  <!-- ========== MAIN CONTENT ========== -->
+  <!-- ── Main Content ── -->
   <main id="main-content" class="min-h-screen">
     {% block content %}{% endblock %}
   </main>
 
-  <!-- ========== FOOTER ========== -->
+  <!-- ── Footer ── -->
   {% include "components/footer.html" %}
 
-  <!-- ========== MOBILE BOTTOM NAV ========== -->
+  <!-- ── Mobile Bottom Nav ── -->
   {% include "components/mobile_nav.html" %}
 
-  <!-- ========== CART DRAWER ========== -->
+  <!-- ── Cart Drawer ── -->
   <div id="cart-drawer-container">
-    {% if cart_count %}
-    {% include "components/cart_drawer.html" %}
-    {% endif %}
+    {% if cart_count %}{% include "components/cart_drawer.html" %}{% endif %}
   </div>
 
-  <!-- ========== GLOBAL JS ========== -->
+  <!-- ── Search Modal ── -->
+  <div x-show="searchOpen"
+       x-transition:enter="transition ease-out duration-200"
+       x-transition:enter-start="opacity-0"
+       x-transition:enter-end="opacity-100"
+       x-transition:leave="transition ease-in duration-150"
+       x-transition:leave-start="opacity-100"
+       x-transition:leave-end="opacity-0"
+       class="fixed inset-0 z-[90] flex items-start justify-center pt-20 px-4"
+       style="display:none;"
+       @keydown.escape.window="searchOpen = false">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-[#1A0E08]/60 backdrop-blur-sm" @click="searchOpen = false"></div>
+    <!-- Search box -->
+    <div class="relative z-10 w-full max-w-2xl glass-card p-4 animate-fade-up">
+      <div class="relative">
+        <input type="search" name="q"
+               placeholder="Search terracotta, sarees, pottery…"
+               class="form-input pl-12 pr-12 text-base"
+               x-model="searchQuery"
+               x-ref="searchInput"
+               @keydown.enter="window.location='/search/?q=' + encodeURIComponent(searchQuery)"
+               hx-get="{% url 'search:suggestions' %}"
+               hx-trigger="keyup changed delay:300ms"
+               hx-target="#modal-search-suggestions">
+        <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 pointer-events-none" style="color: var(--muted);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <button @click="searchOpen = false" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors">
+          <svg class="w-4 h-4" style="color: var(--muted);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-search-suggestions" class="mt-2"></div>
+    </div>
+  </div>
+
+  <!-- ── Swiper.js ── -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+
+  <!-- ── Global JS ── -->
   <script>
-    // Toast helper for HTMX callbacks
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      toast.className = `toast toast-${type} animate-slide-up`;
-      toast.innerHTML = `<span>${message}</span>`;
+      toast.className = `toast toast-${type} pointer-events-auto animate-slide-up`;
+      toast.innerHTML = `
+        <svg class="w-4 h-4 flex-shrink-0 ${type === 'success' ? 'text-emerald-400' : 'text-red-400'}" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+        </svg>
+        <span>${message}</span>`;
       container.appendChild(toast);
-      setTimeout(() => toast.remove(), 3500);
+      setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateX(16px)'; toast.style.transition = 'all 0.3s'; setTimeout(() => toast.remove(), 300); }, 3500);
     }
 
-    // HTMX toast on add-to-cart
-    document.addEventListener('htmx:afterRequest', function (event) {
-      const trigger = event.detail.elt;
-      if (trigger && trigger.dataset.toastSuccess) {
-        showToast(trigger.dataset.toastSuccess, 'success');
-      }
+    document.addEventListener('htmx:afterRequest', function (e) {
+      const trigger = e.detail.elt;
+      if (trigger?.dataset?.toastSuccess) showToast(trigger.dataset.toastSuccess, 'success');
     });
 
-    // Update cart count badge via HTMX response header
-    document.addEventListener('htmx:afterSwap', function (event) {
-      const cartCount = event.detail.xhr.getResponseHeader('X-Cart-Count');
-      if (cartCount !== null) {
-        const badges = document.querySelectorAll('.cart-count-badge');
-        badges.forEach(b => {
-          b.textContent = cartCount;
-          b.style.display = parseInt(cartCount) > 0 ? 'flex' : 'none';
+    document.addEventListener('htmx:afterSwap', function (e) {
+      const count = e.detail.xhr.getResponseHeader('X-Cart-Count');
+      if (count !== null) {
+        document.querySelectorAll('.cart-count-badge').forEach(b => {
+          b.textContent = count;
+          b.style.display = parseInt(count) > 0 ? 'flex' : 'none';
         });
       }
     });
