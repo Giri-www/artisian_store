@@ -95,7 +95,7 @@
         </button>
 
         <!-- Wishlist -->
-        <a href="{% url 'wishlist:wishlist' %}"
+        <a href="{% url 'wishlist:list' %}"
            class="relative p-2 rounded-xl hover:bg-gray-100 transition-colors hidden sm:flex items-center justify-center"
            aria-label="Wishlist ({{ wishlist_count }} items)">
           <svg class="w-5 h-5 text-brand-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -142,7 +142,7 @@
                style="display:none;">
             <a href="{% url 'accounts:dashboard' %}" class="block px-4 py-2.5 text-sm text-brand-dark hover:bg-primary-light hover:text-primary transition-colors">My Account</a>
             <a href="{% url 'orders:order_list' %}" class="block px-4 py-2.5 text-sm text-brand-dark hover:bg-primary-light hover:text-primary transition-colors">My Orders</a>
-            <a href="{% url 'wishlist:wishlist' %}" class="block px-4 py-2.5 text-sm text-brand-dark hover:bg-primary-light hover:text-primary transition-colors">Wishlist</a>
+            <a href="{% url 'wishlist:list' %}" class="block px-4 py-2.5 text-sm text-brand-dark hover:bg-primary-light hover:text-primary transition-colors">Wishlist</a>
             <a href="{% url 'accounts:addresses' %}" class="block px-4 py-2.5 text-sm text-brand-dark hover:bg-primary-light hover:text-primary transition-colors">Addresses</a>
             {% if user.is_staff %}<a href="{% url 'analytics:dashboard' %}" class="block px-4 py-2.5 text-sm text-brand-dark hover:bg-primary-light hover:text-primary transition-colors">Dashboard</a>{% endif %}
             <div class="border-t border-brand-border my-1"></div>

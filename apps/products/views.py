@@ -25,14 +25,14 @@ def get_featured_products():
     if products is None:
         products = list(
             Product.objects.filter(is_featured=True, status='ACTIVE')
-            .select_related('category', 'artisan')
+            .select_related('category')
             .prefetch_related(
                 Prefetch('images', queryset=ProductImage.objects.filter(is_primary=True))
             )
             .only(
                 'id', 'name', 'slug', 'sale_price', 'original_price',
                 'avg_rating', 'review_count', 'is_new', 'stock',
-                'low_stock_threshold', 'category__name'
+                'low_stock_threshold', 'category', 'category__name'
             )[:12]
         )
         cache.set(cache_key, products, 60 * 5)

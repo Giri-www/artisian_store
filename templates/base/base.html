@@ -28,6 +28,52 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
+  <!-- Tailwind CDN fallback for local development when the CSS build is missing -->
+  <script>
+    window.tailwind = window.tailwind || {};
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#E8592A',
+              dark: '#C44820',
+              light: '#FCEEE8',
+              600: '#C44820'
+            },
+            secondary: {
+              DEFAULT: '#1A6B3C',
+              light: '#E8F5EE',
+              600: '#1A6B3C'
+            },
+            accent: {
+              DEFAULT: '#C9941A',
+              light: '#FDF4E3'
+            },
+            brand: {
+              bg: '#FAF8F5',
+              dark: '#1C1917',
+              border: '#E5E1DB',
+              'border-strong': '#C9C4BC',
+              muted: '#6B7280',
+              light: '#9CA3AF'
+            }
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)',
+            'card-hover': '0 16px 40px rgba(0,0,0,0.12)',
+            dropdown: '0 10px 30px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.06)'
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
   <!-- Main CSS -->
   <link rel="stylesheet" href="/static/css/main.css">
 

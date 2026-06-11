@@ -3,6 +3,8 @@ from apps.orders.views.checkout_views import (
     checkout_address, checkout_delivery, checkout_payment, checkout_confirmation
 )
 
+app_name = 'orders'
+
 urlpatterns = [
     path('', checkout_address, name='checkout_address'),
     path('delivery/', checkout_delivery, name='checkout_delivery'),

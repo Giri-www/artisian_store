@@ -33,9 +33,7 @@ urlpatterns = [
     path('search/', include('apps.search.urls')),
 
     # Cart & Orders
-    path('cart/', include('apps.orders.urls.cart')),
-    path('checkout/', include('apps.orders.urls.checkout')),
-    path('orders/', include('apps.orders.urls.orders')),
+    path('', include('apps.orders.urls')),
 
     # Payments
     path('payments/', include('apps.payments.urls')),
