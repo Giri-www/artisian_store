@@ -1,0 +1,70 @@
+{# Step 2 – enter OTP sent to new_phone #}
+<div class="space-y-3">
+  <p class="text-sm" style="color: var(--muted);">
+    OTP sent to <strong style="color: var(--brown);">+91 {{ new_phone }}</strong>. Valid for 5 minutes.
+  </p>
+
+  {% if error %}
+  <p class="text-red-500 text-xs flex items-center gap-1.5">
+    <svg class="w-3.5 h-3.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+    {{ error }}
+  </p>
+  {% endif %}
+
+  <form hx-post="{% url 'accounts:phone_change_verify' %}"
+        hx-target="#phone-section"
+        hx-swap="innerHTML"
+        hx-indicator="#otp-spinner"
+        class="space-y-3">
+    {% csrf_token %}
+
+    <input type="text"
+           name="otp"
+           maxlength="6"
+           pattern="[0-9]{6}"
+           inputmode="numeric"
+           autocomplete="one-time-code"
+           placeholder="Enter 6-digit OTP"
+           autofocus
+           required
+           class="form-input text-center text-xl tracking-[0.4em] font-bold w-full"
+           style="letter-spacing: 0.4em;">
+
+    <div class="flex gap-2 items-center">
+      <button type="submit"
+              class="btn-primary btn-sm flex items-center gap-2">
+        <span id="otp-spinner" class="htmx-indicator">
+          <svg class="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/></svg>
+        </span>
+        Verify & Save
+      </button>
+
+      {# Resend link using Alpine.js timer #}
+      <span x-data="{ seconds: 30 }"
+            x-init="setInterval(() => { if (seconds > 0) seconds-- }, 1000)">
+        <span x-show="seconds > 0" class="text-xs" style="color: var(--muted);">
+          Resend in <span x-text="seconds" class="font-semibold"></span>s
+        </span>
+        <button x-show="seconds === 0"
+                type="button"
+                style="display:none;"
+                hx-post="{% url 'accounts:phone_change_request' %}"
+                hx-vals='{"phone": "{{ new_phone }}"}'
+                hx-target="#phone-section"
+                hx-swap="innerHTML"
+                class="text-xs font-semibold transition-colors"
+                style="color: var(--terra);">
+          Resend OTP
+        </button>
+      </span>
+    </div>
+  </form>
+
+  <button type="button"
+          hx-get="{% url 'accounts:phone_change_request' %}"
+          hx-target="#phone-section"
+          hx-swap="innerHTML"
+          class="text-xs font-medium transition-colors" style="color: var(--muted);">
+    ← Change number
+  </button>
+</div>

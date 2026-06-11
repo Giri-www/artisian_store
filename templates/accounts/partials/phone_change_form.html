@@ -1,0 +1,46 @@
+{# Step 1 – enter new phone number #}
+<form hx-post="{% url 'accounts:phone_change_request' %}"
+      hx-target="#phone-section"
+      hx-swap="innerHTML"
+      class="space-y-3">
+  {% csrf_token %}
+
+  {% if error %}
+  <p class="text-red-500 text-xs flex items-center gap-1.5">
+    <svg class="w-3.5 h-3.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+    {{ error }}
+  </p>
+  {% endif %}
+
+  {% if phone_form.non_field_errors %}
+  <p class="text-red-500 text-xs">{{ phone_form.non_field_errors.0 }}</p>
+  {% endif %}
+
+  <div class="flex gap-2 items-start">
+    <span class="inline-flex items-center px-3 rounded-xl border text-sm font-semibold flex-shrink-0 self-stretch"
+          style="border-color: var(--border-strong); color: var(--brown); background: var(--bg-alt);">
+      +91
+    </span>
+    <div class="flex-1">
+      {{ phone_form.phone }}
+      {% if phone_form.phone.errors %}
+      <p class="text-red-500 text-xs mt-1">{{ phone_form.phone.errors.0 }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="flex gap-2">
+    <button type="submit" class="btn-primary btn-sm">
+      Send OTP
+    </button>
+    {# Cancel: reload the display state via HTMX GET #}
+    <button type="button"
+            hx-get="{% url 'accounts:profile' %}"
+            hx-target="#phone-section"
+            hx-select="#phone-section"
+            hx-swap="outerHTML"
+            class="btn-outline btn-sm">
+      Cancel
+    </button>
+  </div>
+</form>

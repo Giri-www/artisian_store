@@ -86,6 +86,33 @@ class UserRegistrationForm(forms.ModelForm):
         fields = ['first_name', 'last_name', 'email']
 
 
+class PhoneChangeForm(forms.Form):
+    """Request OTP to add/change phone number."""
+    phone = forms.CharField(
+        max_length=15,
+        widget=forms.TextInput(attrs={
+            'placeholder': '10-digit mobile number',
+            'inputmode': 'numeric',
+            'autocomplete': 'tel',
+            'class': 'form-input',
+            'autofocus': True,
+        }),
+        label=_('New Mobile Number'),
+    )
+
+    def __init__(self, *args, current_phone=None, **kwargs):
+        self.current_phone = current_phone
+        super().__init__(*args, **kwargs)
+
+    def clean_phone(self):
+        phone = validate_indian_phone(self.cleaned_data['phone'])
+        if self.current_phone and phone == self.current_phone:
+            raise forms.ValidationError(_('This is already your current phone number.'))
+        if User.objects.filter(phone=phone).exists():
+            raise forms.ValidationError(_('This phone number is already registered with another account.'))
+        return phone
+
+
 class ProfileUpdateForm(forms.ModelForm):
     class Meta:
         model = User

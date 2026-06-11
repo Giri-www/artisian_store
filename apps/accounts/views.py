@@ -11,7 +11,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 from django_ratelimit.decorators import ratelimit
 
-from .forms import PhoneLoginForm, OTPVerifyForm, UserRegistrationForm, ProfileUpdateForm, AddressForm
+from .forms import PhoneLoginForm, OTPVerifyForm, UserRegistrationForm, ProfileUpdateForm, AddressForm, PhoneChangeForm
 from .models import User, Address
 from .otp import generate_otp, verify_otp, send_otp, get_resend_cooldown
 from apps.orders.cart import merge_guest_cart
@@ -167,6 +167,65 @@ def profile_view(request):
     else:
         form = ProfileUpdateForm(instance=request.user)
     return render(request, 'accounts/profile.html', {'form': form})
+
+
+@login_required
+def phone_change_request_view(request):
+    """GET: phone-input form. POST: validate, send OTP, return OTP partial."""
+    if request.method == 'GET':
+        form = PhoneChangeForm(current_phone=request.user.phone)
+        return render(request, 'accounts/partials/phone_change_form.html', {'phone_form': form})
+
+    form = PhoneChangeForm(request.POST, current_phone=request.user.phone)
+    if not form.is_valid():
+        return render(request, 'accounts/partials/phone_change_form.html', {'phone_form': form})
+
+    new_phone = form.cleaned_data['phone']
+    otp, created = generate_otp(new_phone)
+
+    if not created:
+        cooldown = get_resend_cooldown(new_phone)
+        form.add_error('phone', f'Please wait {cooldown}s before requesting another OTP.')
+        return render(request, 'accounts/partials/phone_change_form.html', {'phone_form': form})
+
+    if not send_otp(new_phone, otp):
+        form.add_error(None, 'Failed to send OTP. Please try again.')
+        return render(request, 'accounts/partials/phone_change_form.html', {'phone_form': form})
+
+    request.session['pending_phone_change'] = new_phone
+    return render(request, 'accounts/partials/phone_change_otp.html', {'new_phone': new_phone})
+
+
+@login_required
+@ratelimit(key='user', rate='10/h', method='POST', block=True)
+def phone_change_verify_view(request):
+    """POST: verify OTP and save new phone number."""
+    new_phone = request.session.get('pending_phone_change')
+    if not new_phone:
+        return render(request, 'accounts/partials/phone_change_form.html', {
+            'phone_form': PhoneChangeForm(current_phone=request.user.phone),
+            'error': 'Session expired. Please start again.',
+        })
+
+    otp = request.POST.get('otp', '').strip()
+    success, error_msg = verify_otp(new_phone, otp)
+
+    if not success:
+        return render(request, 'accounts/partials/phone_change_otp.html', {
+            'new_phone': new_phone,
+            'error': error_msg,
+        })
+
+    # Update phone (and username if it matches old phone)
+    old_phone = request.user.phone
+    request.user.phone = new_phone
+    request.user.is_verified = True
+    if request.user.username == old_phone:
+        request.user.username = new_phone
+    request.user.save(update_fields=['phone', 'username', 'is_verified'])
+
+    request.session.pop('pending_phone_change', None)
+    return render(request, 'accounts/partials/phone_change_success.html', {'new_phone': new_phone})
 
 
 @login_required
