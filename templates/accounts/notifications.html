@@ -1,0 +1,65 @@
+{% extends "base/base.html" %}
+{% load humanize %}
+
+{% block title %}Notifications – ArtisanBazaar{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block content %}
+<div class="container-custom py-8 max-w-2xl mx-auto">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="font-display text-2xl font-bold text-brand-dark">Notifications</h1>
+    {% if notifications %}
+    <a href="{% url 'notifications:mark_all_read' %}"
+       class="text-sm text-primary hover:underline"
+       hx-post="{% url 'notifications:mark_all_read' %}"
+       hx-swap="none"
+       hx-on::after-request="document.getElementById('notif-list').querySelectorAll('.notif-unread').forEach(e => e.classList.remove('notif-unread'))">
+      Mark all as read
+    </a>
+    {% endif %}
+  </div>
+
+  {% include "accounts/partials/account_nav.html" with active="notifications" %}
+
+  <div id="notif-list" class="mt-6 space-y-2">
+    {% for notif in notifications %}
+    <div class="card flex items-start gap-3 p-4 transition-colors
+                {% if not notif.is_read %}notif-unread bg-primary-light border-primary/30{% endif %}"
+         hx-post="{% url 'notifications:mark_read' notif.pk %}"
+         hx-swap="none"
+         hx-trigger="click once">
+      <!-- Icon by type -->
+      <div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0
+                  {% if notif.notification_type == 'ORDER' %}bg-blue-100 text-blue-600
+                  {% elif notif.notification_type == 'PAYMENT' %}bg-green-100 text-green-600
+                  {% elif notif.notification_type == 'PROMO' %}bg-amber-100 text-amber-600
+                  {% else %}bg-brand-bg text-brand-muted{% endif %}">
+        {% if notif.notification_type == 'ORDER' %}
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        {% elif notif.notification_type == 'PAYMENT' %}
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+        {% else %}
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+        {% endif %}
+      </div>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-medium text-brand-dark">{{ notif.title }}</p>
+        <p class="text-sm text-brand-muted mt-0.5">{{ notif.message }}</p>
+        <p class="text-xs text-brand-muted mt-1">{{ notif.created_at|naturaltime }}</p>
+      </div>
+      {% if not notif.is_read %}
+      <div class="w-2 h-2 bg-primary rounded-full mt-1.5 flex-shrink-0"></div>
+      {% endif %}
+    </div>
+    {% empty %}
+    <div class="card text-center py-16">
+      <svg class="w-16 h-16 text-brand-muted mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+      </svg>
+      <p class="font-semibold text-brand-dark mb-1">No notifications yet</p>
+      <p class="text-sm text-brand-muted">You'll see order updates and offers here.</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base/base.html" %}
+
+{% block title %}Complete Your Profile – ArtisanBazaar{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center py-12 px-4">
+  <div class="w-full max-w-md">
+    <div class="text-center mb-8">
+      <div class="w-14 h-14 bg-secondary rounded-2xl flex items-center justify-center mx-auto mb-4">
+        <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        </svg>
+      </div>
+      <h1 class="font-display text-2xl font-bold text-brand-dark mb-1">Complete Your Profile</h1>
+      <p class="text-brand-muted text-sm">Just a few details to get you started on ArtisanBazaar</p>
+    </div>
+
+    <div class="card">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="form-label" for="{{ form.first_name.id_for_label }}">First Name *</label>
+            {{ form.first_name }}
+            {% if form.first_name.errors %}<p class="form-error">{{ form.first_name.errors.0 }}</p>{% endif %}
+          </div>
+          <div>
+            <label class="form-label" for="{{ form.last_name.id_for_label }}">Last Name</label>
+            {{ form.last_name }}
+            {% if form.last_name.errors %}<p class="form-error">{{ form.last_name.errors.0 }}</p>{% endif %}
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" for="{{ form.email.id_for_label }}">Email Address</label>
+          {{ form.email }}
+          {% if form.email.errors %}<p class="form-error">{{ form.email.errors.0 }}</p>{% endif %}
+          <p class="text-xs text-brand-muted mt-1">We'll send order updates to this email</p>
+        </div>
+
+        {% if form.referral_code %}
+        <div class="mb-4">
+          <label class="form-label" for="{{ form.referral_code.id_for_label }}">Referral Code (optional)</label>
+          {{ form.referral_code }}
+          {% if form.referral_code.errors %}<p class="form-error">{{ form.referral_code.errors.0 }}</p>{% endif %}
+        </div>
+        {% endif %}
+
+        <button type="submit" class="btn-primary w-full btn-lg mt-2">
+          Start Shopping →
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

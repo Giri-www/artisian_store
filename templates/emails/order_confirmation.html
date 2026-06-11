@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed – {{ order.order_number }}</title>
+  <style>
+    body { font-family: 'Inter', Arial, sans-serif; background: #FAF8F5; margin: 0; padding: 20px; color: #1C1917; }
+    .container { max-width: 600px; margin: 0 auto; background: white; border-radius: 16px; overflow: hidden; }
+    .header { background: #E8592A; padding: 32px 24px; text-align: center; }
+    .header h1 { color: white; font-size: 24px; margin: 0; }
+    .content { padding: 32px 24px; }
+    .item-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #E5E1DB; font-size: 14px; }
+    .total-row { display: flex; justify-content: space-between; padding: 12px 0; font-weight: bold; font-size: 16px; }
+    .footer { background: #1C1917; color: #9CA3AF; padding: 20px 24px; text-align: center; font-size: 12px; }
+    .btn { display: inline-block; background: #E8592A; color: white; padding: 12px 28px; border-radius: 10px; text-decoration: none; font-weight: 600; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎉 Order Confirmed!</h1>
+      <p style="color:rgba(255,255,255,0.8);margin:8px 0 0;">Order #{{ order.order_number }}</p>
+    </div>
+    <div class="content">
+      <p>Hi {{ order.user.first_name|default:"there" }},</p>
+      <p>Your order has been confirmed. Thank you for supporting India's artisans!</p>
+
+      <h3 style="margin-top: 24px;">Order Details</h3>
+      {% for item in order.items.all %}
+      <div class="item-row">
+        <span>{{ item.product_name }} × {{ item.quantity }}</span>
+        <span>₹{{ item.total_price }}</span>
+      </div>
+      {% endfor %}
+      <div class="item-row"><span>Delivery</span><span>{% if order.shipping_charge == 0 %}FREE{% else %}₹{{ order.shipping_charge }}{% endif %}</span></div>
+      <div class="total-row"><span>Total Paid</span><span>₹{{ order.total }}</span></div>
+
+      <h3 style="margin-top: 24px;">Delivering to</h3>
+      <p style="font-size: 14px; color: #6B7280;">
+        {{ order.shipping_address.full_name }}<br>
+        {{ order.shipping_address.line1 }}, {{ order.shipping_address.city }}<br>
+        {{ order.shipping_address.state_display }} – {{ order.shipping_address.pincode }}
+      </p>
+
+      <a href="https://artisanbazaar.in/orders/{{ order.order_number }}/" class="btn">Track Your Order</a>
+    </div>
+    <div class="footer">
+      <p>© 2024 ArtisanBazaar. All rights reserved.</p>
+      <p>Questions? Email us at hello@artisanbazaar.in</p>
+    </div>
+  </div>
+</body>
+</html>

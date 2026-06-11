@@ -1,0 +1,43 @@
+{% extends "base/base.html" %}
+
+{% block title %}My Addresses – ArtisanBazaar{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block content %}
+<div class="container-custom py-8 max-w-2xl mx-auto">
+  <h1 class="font-display text-2xl font-bold text-brand-dark mb-6">My Addresses</h1>
+
+  {% include "accounts/partials/account_nav.html" with active="addresses" %}
+
+  <div class="mt-6" id="address-list">
+    {% include "accounts/partials/address_list.html" %}
+  </div>
+
+  <!-- Add new address -->
+  <div x-data="{ showForm: false }" class="mt-4">
+    <button type="button" @click="showForm = !showForm"
+            class="btn-outline w-full flex items-center gap-2">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+      </svg>
+      Add New Address
+    </button>
+
+    <div x-show="showForm" x-transition class="mt-4 card">
+      <h3 class="font-semibold text-brand-dark mb-4">New Address</h3>
+      <form method="post" action="{% url 'accounts:address_add' %}"
+            hx-post="{% url 'accounts:address_add' %}"
+            hx-target="#address-list"
+            hx-swap="innerHTML"
+            @htmx:after-request="showForm = false">
+        {% csrf_token %}
+        {% include "accounts/partials/address_fields.html" with form=add_form %}
+        <div class="mt-4 flex gap-3">
+          <button type="submit" class="btn-primary">Save Address</button>
+          <button type="button" @click="showForm = false" class="btn-outline">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

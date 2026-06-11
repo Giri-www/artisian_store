@@ -1,0 +1,99 @@
+{% extends "base/base.html" %}
+
+{% block title %}My Profile – ArtisanBazaar{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block content %}
+<div class="container-custom py-8 max-w-2xl mx-auto">
+  <h1 class="font-display text-2xl font-bold text-brand-dark mb-6">My Profile</h1>
+
+  <!-- Account nav tabs -->
+  {% include "accounts/partials/account_nav.html" with active="profile" %}
+
+  <div class="card mt-6">
+    <!-- Avatar section -->
+    <div class="flex items-center gap-4 mb-6 pb-6 border-b border-brand-border">
+      <div class="relative">
+        {% if request.user.avatar %}
+        <img src="{{ request.user.avatar.url }}" alt="{{ request.user.display_name }}"
+             class="w-16 h-16 rounded-full object-cover">
+        {% else %}
+        <div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white text-xl font-bold">
+          {{ request.user.display_name|first|upper }}
+        </div>
+        {% endif %}
+      </div>
+      <div>
+        <p class="font-semibold text-brand-dark text-lg">{{ request.user.display_name }}</p>
+        <p class="text-sm text-brand-muted">+91 {{ request.user.phone }}</p>
+        {% if request.user.is_verified %}
+        <span class="badge bg-green-100 text-green-700 text-xs mt-1">Verified</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data"
+          hx-post="{% url 'accounts:profile' %}"
+          hx-target="#profile-feedback"
+          hx-swap="innerHTML">
+      {% csrf_token %}
+
+      <div id="profile-feedback"></div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+        <div>
+          <label class="form-label" for="{{ form.first_name.id_for_label }}">First Name</label>
+          {{ form.first_name }}
+          {% if form.first_name.errors %}<p class="form-error">{{ form.first_name.errors.0 }}</p>{% endif %}
+        </div>
+        <div>
+          <label class="form-label" for="{{ form.last_name.id_for_label }}">Last Name</label>
+          {{ form.last_name }}
+          {% if form.last_name.errors %}<p class="form-error">{{ form.last_name.errors.0 }}</p>{% endif %}
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label" for="{{ form.email.id_for_label }}">Email Address</label>
+        {{ form.email }}
+        {% if form.email.errors %}<p class="form-error">{{ form.email.errors.0 }}</p>{% endif %}
+      </div>
+
+      {% if form.avatar %}
+      <div class="mb-4">
+        <label class="form-label" for="{{ form.avatar.id_for_label }}">Profile Photo</label>
+        {{ form.avatar }}
+        {% if form.avatar.errors %}<p class="form-error">{{ form.avatar.errors.0 }}</p>{% endif %}
+      </div>
+      {% endif %}
+
+      <div class="flex items-center justify-between mt-6 pt-4 border-t border-brand-border">
+        <p class="text-xs text-brand-muted">Mobile: +91 {{ request.user.phone }} (cannot be changed)</p>
+        <button type="submit" class="btn-primary">Save Changes</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Referral card -->
+  {% if request.user.referral_code %}
+  <div class="card mt-4 bg-gradient-to-r from-primary-light to-amber-50">
+    <div class="flex items-start gap-3">
+      <svg class="w-5 h-5 text-primary mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+      </svg>
+      <div class="flex-1">
+        <p class="font-semibold text-brand-dark text-sm">Your Referral Code</p>
+        <p class="text-xs text-brand-muted mb-2">Share with friends — you both get a discount on your next order!</p>
+        <div class="flex items-center gap-2">
+          <code class="bg-white px-3 py-1.5 rounded-lg text-sm font-mono font-bold text-primary border border-primary/20">
+            {{ request.user.referral_code }}
+          </code>
+          <button type="button" onclick="navigator.clipboard.writeText('{{ request.user.referral_code }}'); showToast('Referral code copied!')"
+                  class="btn-outline btn-sm">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

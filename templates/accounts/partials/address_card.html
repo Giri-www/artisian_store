@@ -1,0 +1,35 @@
+<div class="card flex items-start gap-3 p-4" id="address-{{ address.pk }}">
+  <div class="flex-1">
+    <div class="flex items-center gap-2 mb-1 flex-wrap">
+      <span class="font-semibold text-brand-dark text-sm">{{ address.full_name }}</span>
+      <span class="badge badge-primary text-xs">{{ address.get_label_display }}</span>
+      {% if address.is_default %}<span class="badge bg-green-100 text-green-700 text-xs">Default</span>{% endif %}
+    </div>
+    <p class="text-sm text-brand-muted">
+      {{ address.line1 }}{% if address.line2 %}, {{ address.line2 }}{% endif %},
+      {{ address.city }}, {{ address.get_state_display }} – {{ address.pincode }}
+    </p>
+    <p class="text-sm text-brand-muted">{{ address.phone }}</p>
+
+    <div class="flex gap-3 mt-3 flex-wrap">
+      <a href="{% url 'accounts:address_edit' address.pk %}" class="text-xs text-primary hover:underline font-medium">Edit</a>
+      {% if not address.is_default %}
+      <button type="button"
+              hx-post="{% url 'accounts:address_set_default' address.pk %}"
+              hx-target="#address-list"
+              hx-swap="innerHTML"
+              class="text-xs text-brand-muted hover:text-primary font-medium">
+        Set as Default
+      </button>
+      {% endif %}
+      <button type="button"
+              hx-post="{% url 'accounts:address_delete' address.pk %}"
+              hx-target="#address-{{ address.pk }}"
+              hx-swap="outerHTML"
+              hx-confirm="Delete this address?"
+              class="text-xs text-red-500 hover:text-red-600 font-medium">
+        Delete
+      </button>
+    </div>
+  </div>
+</div>

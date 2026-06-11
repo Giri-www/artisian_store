@@ -1,0 +1,102 @@
+{% extends "base/base.html" %}
+
+{% block title %}Delivery Address – ArtisanBazaar{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block content %}
+<div class="container-custom py-8 max-w-2xl mx-auto">
+  <!-- Checkout steps -->
+  <div class="flex items-center gap-2 text-sm mb-8">
+    <span class="font-semibold text-primary">1. Address</span>
+    <span class="text-brand-border">›</span>
+    <span class="text-brand-muted">2. Delivery</span>
+    <span class="text-brand-border">›</span>
+    <span class="text-brand-muted">3. Payment</span>
+  </div>
+
+  <h1 class="font-display text-2xl font-bold text-brand-dark mb-6">Select Delivery Address</h1>
+
+  <form method="post">
+    {% csrf_token %}
+
+    {% if addresses %}
+    <div class="space-y-3 mb-6">
+      {% for address in addresses %}
+      <label class="card cursor-pointer hover:border-primary transition-colors flex items-start gap-3 p-4 has-[:checked]:border-primary has-[:checked]:bg-primary-light">
+        <input type="radio" name="address_id" value="{{ address.id }}"
+               {% if address.is_default %}checked{% endif %}
+               class="mt-1 accent-primary">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="font-semibold text-brand-dark">{{ address.full_name }}</span>
+            <span class="badge badge-primary text-xs">{{ address.get_label_display }}</span>
+            {% if address.is_default %}<span class="badge bg-green-100 text-green-700 text-xs">Default</span>{% endif %}
+          </div>
+          <p class="text-sm text-brand-muted">
+            {{ address.line1 }}{% if address.line2 %}, {{ address.line2 }}{% endif %},
+            {{ address.city }}, {{ address.get_state_display }} – {{ address.pincode }}
+          </p>
+          <p class="text-sm text-brand-muted">{{ address.phone }}</p>
+        </div>
+      </label>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Add new address -->
+    <div x-data="{ showForm: {% if not addresses %}true{% else %}false{% endif %}" class="mb-6">
+      <button type="button" @click="showForm = !showForm"
+              class="btn-outline w-full flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        Add New Address
+      </button>
+      <div x-show="showForm" class="mt-4 card" style="{% if not addresses %}display:block{% else %}display:none{% endif %}">
+        <h3 class="font-semibold text-brand-dark mb-4">New Address</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="form-label">{{ form.full_name.label }}</label>
+            {{ form.full_name }}
+            {% if form.full_name.errors %}<p class="form-error">{{ form.full_name.errors.0 }}</p>{% endif %}
+          </div>
+          <div>
+            <label class="form-label">Phone</label>
+            {{ form.phone }}
+          </div>
+          <div>
+            <label class="form-label">Type</label>
+            {{ form.label }}
+          </div>
+          <div class="sm:col-span-2">
+            <label class="form-label">Address Line 1</label>
+            {{ form.line1 }}
+          </div>
+          <div class="sm:col-span-2">
+            <label class="form-label">Address Line 2 (optional)</label>
+            {{ form.line2 }}
+          </div>
+          <div>
+            <label class="form-label">City</label>
+            {{ form.city }}
+          </div>
+          <div>
+            <label class="form-label">Pincode</label>
+            {{ form.pincode }}
+          </div>
+          <div>
+            <label class="form-label">State</label>
+            {{ form.state }}
+          </div>
+          <div class="flex items-center gap-2">
+            {{ form.is_default }}
+            <label for="{{ form.is_default.id_for_label }}" class="text-sm text-brand-dark cursor-pointer">Set as default</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-primary w-full btn-lg">
+      Continue to Delivery →
+    </button>
+  </form>
+</div>
+{% endblock %}

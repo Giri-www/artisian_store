@@ -1,0 +1,75 @@
+{% extends "base/base.html" %}
+{% load humanize %}
+
+{% block title %}Analytics Dashboard – ArtisanBazaar{% endblock %}
+
+{% block content %}
+<div class="container-custom py-8">
+  <h1 class="font-display text-2xl font-bold text-brand-dark mb-6">Analytics Dashboard</h1>
+
+  <!-- KPI Cards -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="card text-center">
+      <p class="text-xs text-brand-muted mb-1">Revenue (30d)</p>
+      <p class="font-display text-2xl font-bold text-primary">₹{{ revenue_30d|intcomma }}</p>
+    </div>
+    <div class="card text-center">
+      <p class="text-xs text-brand-muted mb-1">Orders Today</p>
+      <p class="font-display text-2xl font-bold text-secondary">{{ orders_today }}</p>
+    </div>
+    <div class="card text-center">
+      <p class="text-xs text-brand-muted mb-1">New Users (30d)</p>
+      <p class="font-display text-2xl font-bold text-accent">{{ new_users_30d }}</p>
+    </div>
+    <div class="card text-center">
+      <p class="text-xs text-brand-muted mb-1">Active Products</p>
+      <p class="font-display text-2xl font-bold text-brand-dark">{{ total_products }}</p>
+    </div>
+  </div>
+
+  <div class="grid lg:grid-cols-3 gap-6">
+    <!-- Recent Orders -->
+    <div class="lg:col-span-2 card">
+      <h2 class="font-semibold text-brand-dark mb-4">Recent Orders</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead><tr class="text-brand-muted border-b border-brand-border">
+            <th class="text-left pb-2">Order</th>
+            <th class="text-left pb-2">Customer</th>
+            <th class="text-left pb-2">Status</th>
+            <th class="text-right pb-2">Total</th>
+          </tr></thead>
+          <tbody>
+            {% for order in recent_orders %}
+            <tr class="border-b border-brand-border hover:bg-primary-light transition-colors">
+              <td class="py-2"><a href="{{ order.get_absolute_url }}" class="text-primary hover:underline">{{ order.order_number }}</a></td>
+              <td class="py-2">{{ order.user.display_name }}</td>
+              <td class="py-2"><span class="{{ order.get_status_display_class }}">{{ order.get_status_display }}</span></td>
+              <td class="py-2 text-right font-medium">₹{{ order.total|intcomma }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Low Stock Alerts -->
+    <div class="card">
+      <h2 class="font-semibold text-brand-dark mb-4 text-orange-500 flex items-center gap-1.5">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+        Low Stock Alerts
+      </h2>
+      {% for product in low_stock %}
+      <div class="flex justify-between items-center py-2 border-b border-brand-border last:border-0 text-sm">
+        <span class="text-brand-dark line-clamp-1">{{ product.name }}</span>
+        <span class="badge {% if product.stock == 0 %}bg-red-100 text-red-600{% else %}bg-orange-100 text-orange-600{% endif %}">
+          {{ product.stock }} left
+        </span>
+      </div>
+      {% empty %}
+      <p class="text-sm text-brand-muted">All products well-stocked! ✓</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

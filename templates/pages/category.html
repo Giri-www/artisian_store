@@ -1,0 +1,169 @@
+{% extends "base/base.html" %}
+{% load humanize %}
+
+{% block title %}{{ category.meta_title|default:category.name }} – ArtisanBazaar{% endblock %}
+{% block meta_description %}{{ category.meta_description|default:category.description|truncatechars:160 }}{% endblock %}
+{% block canonical %}/products/category/{{ category.slug }}/{% endblock %}
+
+{% block structured_data %}
+{{ block.super }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ request.scheme }}://{{ request.get_host }}/"},
+    {"@type": "ListItem", "position": 2, "name": "{{ category.name }}", "item": "{{ request.build_absolute_uri }}"}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="container-custom py-6">
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb mb-6" aria-label="Breadcrumb">
+    <a href="/" class="breadcrumb-item">Home</a>
+    <span class="text-brand-border">›</span>
+    <span class="text-brand-dark font-medium">{{ category.name }}</span>
+  </nav>
+
+  <div class="lg:flex gap-6">
+
+    <!-- ===== FILTER SIDEBAR (desktop) ===== -->
+    <aside class="hidden lg:block w-64 flex-shrink-0">
+      <div class="card sticky top-20">
+        <h2 class="font-semibold text-brand-dark mb-4">Filters</h2>
+
+        <form id="filter-form"
+              hx-get="{% url 'products:category' category.slug %}"
+              hx-target="#product-list"
+              hx-push-url="true"
+              hx-trigger="change">
+
+          <!-- Price Range -->
+          <div class="mb-6">
+            <h3 class="text-sm font-medium text-brand-dark mb-3">Price Range</h3>
+            <div class="flex gap-2">
+              <input type="number" name="price_min" placeholder="Min" value="{{ active_filters.price_min|default:'' }}"
+                     class="form-input text-sm py-2" min="0" step="50">
+              <input type="number" name="price_max" placeholder="Max" value="{{ active_filters.price_max|default:'' }}"
+                     class="form-input text-sm py-2" min="0" step="50">
+            </div>
+          </div>
+
+          <!-- Material -->
+          {% if all_materials %}
+          <div class="mb-6">
+            <h3 class="text-sm font-medium text-brand-dark mb-3">Material</h3>
+            <div class="space-y-2 max-h-40 overflow-y-auto">
+              {% for mat in all_materials %}
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="material" value="{{ mat }}"
+                       {% if active_filters.material == mat %}checked{% endif %}
+                       class="w-4 h-4 accent-primary">
+                <span class="text-sm text-brand-dark">{{ mat }}</span>
+              </label>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Origin State -->
+          {% if all_states %}
+          <div class="mb-6">
+            <h3 class="text-sm font-medium text-brand-dark mb-3">Origin State</h3>
+            <div class="space-y-2 max-h-40 overflow-y-auto">
+              {% for state in all_states %}
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="state" value="{{ state }}"
+                       {% if active_filters.state == state %}checked{% endif %}
+                       class="w-4 h-4 accent-primary">
+                <span class="text-sm text-brand-dark">{{ state }}</span>
+              </label>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Rating -->
+          <div class="mb-6">
+            <h3 class="text-sm font-medium text-brand-dark mb-3">Minimum Rating</h3>
+            <div class="space-y-2">
+              {% for r in "4321" %}
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="rating" value="{{ r }}"
+                       {% if active_filters.rating == r %}checked{% endif %}
+                       class="w-4 h-4 accent-primary">
+                <span class="text-sm text-brand-dark flex items-center gap-1">
+                  {{ r }}+ <svg class="w-3 h-3 star-filled" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                </span>
+              </label>
+              {% endfor %}
+            </div>
+          </div>
+
+          {% if active_filters %}
+          <a href="{% url 'products:category' category.slug %}"
+             class="btn-outline w-full text-sm text-red-500 border-red-200 hover:border-red-400 hover:text-red-600">
+            Clear All Filters
+          </a>
+          {% endif %}
+        </form>
+      </div>
+    </aside>
+
+    <!-- ===== PRODUCT LIST ===== -->
+    <div class="flex-1 min-w-0">
+
+      <!-- Header bar: count + sort -->
+      <div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
+        <p class="text-sm text-brand-muted">
+          <span class="font-semibold text-brand-dark">{{ total_count }}</span> products found
+        </p>
+        <div class="flex items-center gap-3">
+          <!-- Mobile filter button -->
+          <button class="lg:hidden btn-outline btn-sm flex items-center gap-1.5"
+                  x-data @click="$dispatch('open-filter-sheet')">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z"/></svg>
+            Filter
+            {% if active_filters %}<span class="badge badge-primary text-xs">{{ active_filters|length }}</span>{% endif %}
+          </button>
+          <!-- Sort -->
+          <select name="sort"
+                  class="form-input py-2 text-sm w-auto"
+                  hx-get="{% url 'products:category' category.slug %}"
+                  hx-target="#product-list"
+                  hx-push-url="true"
+                  hx-include="#filter-form">
+            <option value="relevance" {% if sort == 'relevance' %}selected{% endif %}>Relevance</option>
+            <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest First</option>
+            <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+            <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+            <option value="rating" {% if sort == 'rating' %}selected{% endif %}>Highest Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active filter chips -->
+      {% if active_filters %}
+      <div class="flex flex-wrap gap-2 mb-4">
+        {% for key, value in active_filters.items %}
+        <a href="?{% for k, v in request.GET.items %}{% if k != key %}{{ k }}={{ v }}&{% endif %}{% endfor %}"
+           class="flex items-center gap-1 badge badge-primary text-xs">
+          {{ key|title }}: {{ value }}
+          <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <!-- Products -->
+      <div id="product-list">
+        {% include "components/product_grid.html" with products=products %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

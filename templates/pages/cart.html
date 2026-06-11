@@ -1,0 +1,142 @@
+{% extends "base/base.html" %}
+{% load humanize %}
+
+{% block title %}Your Cart – ArtisanBazaar{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block content %}
+<div class="container-custom py-8">
+  <h1 class="font-display text-3xl font-bold text-brand-dark mb-8">Your Cart</h1>
+
+  {% if items %}
+  <div class="lg:grid lg:grid-cols-3 gap-8">
+    <!-- Items -->
+    <div class="lg:col-span-2 space-y-4" id="cart-items-list">
+      {% for item in items %}
+      <div class="card flex gap-4" id="cart-item-{{ item.id }}">
+        {% with img=item.product.primary_image %}
+        <a href="{{ item.product.get_absolute_url }}" class="flex-shrink-0">
+          {% if img %}
+          <img src="{{ img.thumbnail.url }}" alt="{{ item.product.name }}"
+               class="w-24 h-28 object-cover rounded-xl"
+               loading="lazy" width="96" height="112">
+          {% else %}
+          <div class="w-24 h-28 bg-gray-100 rounded-xl"></div>
+          {% endif %}
+        </a>
+        {% endwith %}
+        <div class="flex-1 min-w-0">
+          <a href="{{ item.product.get_absolute_url }}"
+             class="font-semibold text-brand-dark hover:text-primary transition-colors line-clamp-2">
+            {{ item.product.name }}
+          </a>
+          {% if item.variant %}<p class="text-sm text-brand-muted">{{ item.variant.name }}</p>{% endif %}
+          <p class="text-sm text-brand-muted">SKU: {{ item.product.sku }}</p>
+          <div class="flex items-center justify-between mt-3">
+            <div class="flex items-center border border-brand-border rounded-lg overflow-hidden">
+              <button class="w-9 h-9 flex items-center justify-center hover:bg-gray-100 transition-colors"
+                      hx-post="{% url 'orders:cart_update' item.id %}"
+                      hx-vals='{"quantity": {{ item.quantity|add:"-1" }}}'
+                      hx-target="#cart-items-list"
+                      hx-swap="outerHTML"
+                      aria-label="Decrease">−</button>
+              <span class="w-9 text-center text-sm font-medium">{{ item.quantity }}</span>
+              <button class="w-9 h-9 flex items-center justify-center hover:bg-gray-100 transition-colors"
+                      hx-post="{% url 'orders:cart_update' item.id %}"
+                      hx-vals='{"quantity": {{ item.quantity|add:"1" }}}'
+                      hx-target="#cart-items-list"
+                      hx-swap="outerHTML"
+                      aria-label="Increase">+</button>
+            </div>
+            <div class="text-right">
+              <p class="font-semibold text-brand-dark">₹{{ item.get_total_price|intcomma }}</p>
+              <p class="text-xs text-brand-muted">₹{{ item.get_unit_price|intcomma }} each</p>
+            </div>
+          </div>
+        </div>
+        <button class="text-brand-light hover:text-red-500 transition-colors flex-shrink-0"
+                hx-post="{% url 'orders:cart_remove' item.id %}"
+                hx-target="#cart-items-list"
+                hx-swap="outerHTML"
+                aria-label="Remove {{ item.product.name }}">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+          </svg>
+        </button>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Summary -->
+    <div class="mt-6 lg:mt-0">
+      <div class="card sticky top-20">
+        <h2 class="font-display font-bold text-lg text-brand-dark mb-4">Order Summary</h2>
+
+        <!-- Coupon -->
+        <div class="mb-4" id="coupon-section">
+          <label class="form-label">Have a coupon?</label>
+          <div class="flex gap-2">
+            <input type="text" id="coupon-input" name="coupon_code"
+                   placeholder="Enter code" class="form-input flex-1">
+            <button class="btn-outline"
+                    hx-post="{% url 'orders:coupon_apply' %}"
+                    hx-include="#coupon-input"
+                    hx-target="#coupon-result"
+                    hx-swap="innerHTML">Apply</button>
+          </div>
+          <div id="coupon-result" class="mt-2"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="space-y-2 text-sm mb-4">
+          <div class="flex justify-between text-brand-muted">
+            <span>Subtotal</span><span>₹{{ subtotal|intcomma }}</span>
+          </div>
+          <div class="flex justify-between {% if shipping == 0 %}text-green-600 font-medium{% else %}text-brand-muted{% endif %}">
+            <span>Delivery</span>
+            <span>{% if shipping == 0 %}FREE{% else %}₹{{ shipping|intcomma }}{% endif %}</span>
+          </div>
+          {% if free_shipping_remaining > 0 %}
+          <p class="text-xs text-brand-muted bg-green-50 rounded-lg p-2 text-center">
+            Add ₹{{ free_shipping_remaining|floatformat:"0" }} more for free delivery
+          </p>
+          {% endif %}
+        </div>
+
+        <div class="flex justify-between font-bold text-brand-dark border-t border-brand-border pt-3 mb-4">
+          <span>Total</span><span>₹{{ total|intcomma }}</span>
+        </div>
+
+        <a href="{% url 'orders:checkout_address' %}" class="btn-primary w-full text-center block">
+          Proceed to Checkout
+        </a>
+        <a href="/" class="btn-ghost w-full text-sm text-center mt-2">Continue Shopping</a>
+
+        <!-- Trust badges -->
+        <div class="mt-4 pt-4 border-t border-brand-border flex justify-center gap-4">
+          <span class="text-xs text-brand-muted flex items-center gap-1">
+            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            Secure Checkout
+          </span>
+          <span class="text-xs text-brand-muted">UPI · Cards · EMI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% else %}
+  <!-- Empty cart -->
+  <div class="text-center py-20">
+    <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+      <svg class="w-12 h-12 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+      </svg>
+    </div>
+    <h2 class="font-display text-2xl font-bold text-brand-dark mb-2">Your cart is empty</h2>
+    <p class="text-brand-muted mb-6">Discover beautiful handcrafted products from India's finest artisans.</p>
+    <a href="/" class="btn-primary btn-lg">Start Shopping</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

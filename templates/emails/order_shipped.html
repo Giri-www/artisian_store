@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Your Order is Shipped!</title>
+<style>body{font-family:Arial,sans-serif;background:#FAF8F5;margin:0;padding:20px;color:#1C1917}.container{max-width:600px;margin:0 auto;background:white;border-radius:16px;overflow:hidden}.header{background:#1A6B3C;padding:32px 24px;text-align:center}.btn{display:inline-block;background:#E8592A;color:white;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:600;margin-top:16px}.footer{background:#1C1917;color:#9CA3AF;padding:20px 24px;text-align:center;font-size:12px}</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header"><h1 style="color:white;margin:0">📦 Your Order is On the Way!</h1></div>
+    <div style="padding:32px 24px">
+      <p>Hi {{ order.user.first_name|default:"there" }},</p>
+      <p>Great news! Your order <strong>{{ order.order_number }}</strong> has been shipped.</p>
+      {% if order.courier_name %}<p><strong>Courier:</strong> {{ order.courier_name }}</p>{% endif %}
+      {% if order.awb_number %}<p><strong>AWB Number:</strong> {{ order.awb_number }}</p>{% endif %}
+      {% if order.tracking_url %}<a href="{{ order.tracking_url }}" class="btn">Track Shipment</a>{% endif %}
+    </div>
+    <div class="footer"><p>© 2024 ArtisanBazaar</p></div>
+  </div>
+</body>
+</html>

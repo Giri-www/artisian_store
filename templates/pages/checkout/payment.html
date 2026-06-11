@@ -1,0 +1,116 @@
+{% extends "base/base.html" %}
+{% load humanize %}
+
+{% block title %}Payment – ArtisanBazaar{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block content %}
+<div class="container-custom py-8 max-w-2xl mx-auto">
+  <h1 class="font-display text-2xl font-bold text-brand-dark mb-6">Complete Payment</h1>
+
+  <!-- Order summary card -->
+  <div class="card mb-6">
+    <h2 class="font-semibold text-brand-dark mb-4">Order {{ order.order_number }}</h2>
+    <div class="space-y-3">
+      {% for item in order.items.all %}
+      <div class="flex justify-between text-sm">
+        <span class="text-brand-muted">{{ item.product_name }} × {{ item.quantity }}</span>
+        <span class="font-medium text-brand-dark">₹{{ item.total_price|intcomma }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="divider"></div>
+    <div class="space-y-2 text-sm">
+      <div class="flex justify-between text-brand-muted"><span>Subtotal</span><span>₹{{ order.subtotal|intcomma }}</span></div>
+      {% if order.discount_amount > 0 %}<div class="flex justify-between text-green-600"><span>Discount</span><span>-₹{{ order.discount_amount|intcomma }}</span></div>{% endif %}
+      <div class="flex justify-between text-brand-muted"><span>Delivery</span><span>{% if order.shipping_charge == 0 %}FREE{% else %}₹{{ order.shipping_charge|intcomma }}{% endif %}</span></div>
+      <div class="flex justify-between text-brand-muted"><span>GST</span><span>₹{{ order.gst_amount|floatformat:"2" }}</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="flex justify-between font-bold text-brand-dark text-lg">
+      <span>Total</span><span>₹{{ order.total|intcomma }}</span>
+    </div>
+  </div>
+
+  <!-- Delivery address -->
+  <div class="card mb-6">
+    <h2 class="font-semibold text-brand-dark mb-2">Delivering to</h2>
+    <p class="text-sm text-brand-muted">
+      {{ order.shipping_address.full_name }}<br>
+      {{ order.shipping_address.line1 }}, {{ order.shipping_address.line2 }}<br>
+      {{ order.shipping_address.city }}, {{ order.shipping_address.state_display }} – {{ order.shipping_address.pincode }}
+    </p>
+  </div>
+
+  <!-- SSL trust -->
+  <div class="flex items-center gap-2 text-xs text-brand-muted mb-4 justify-center">
+    <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+    Secure 256-bit SSL encrypted payment via Razorpay
+  </div>
+
+  <!-- Razorpay button -->
+  <button id="pay-btn" class="btn-primary w-full btn-lg text-lg">
+    Pay ₹{{ order.total|intcomma }} Securely
+  </button>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+const options = {
+  key: '{{ payment_data.key }}',
+  amount: {{ payment_data.amount }},
+  currency: '{{ payment_data.currency }}',
+  name: '{{ payment_data.name }}',
+  description: '{{ payment_data.description }}',
+  order_id: '{{ payment_data.razorpay_order_id }}',
+  prefill: {
+    name: '{{ payment_data.prefill.name }}',
+    email: '{{ payment_data.prefill.email }}',
+    contact: '{{ payment_data.prefill.contact }}',
+  },
+  theme: { color: '{{ payment_data.theme.color }}' },
+  handler: function(response) {
+    // Post to callback for server-side verification
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = '{% url "payments:callback" %}';
+
+    const csrf = document.createElement('input');
+    csrf.type = 'hidden';
+    csrf.name = 'csrfmiddlewaretoken';
+    csrf.value = '{{ csrf_token }}';
+    form.appendChild(csrf);
+
+    ['razorpay_payment_id', 'razorpay_order_id', 'razorpay_signature'].forEach(key => {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = key;
+      input.value = response[key];
+      form.appendChild(input);
+    });
+    document.body.appendChild(form);
+    form.submit();
+  },
+  modal: {
+    ondismiss: function() {
+      document.getElementById('pay-btn').disabled = false;
+      document.getElementById('pay-btn').textContent = 'Pay ₹{{ order.total }} Securely';
+    }
+  }
+};
+
+document.getElementById('pay-btn').addEventListener('click', function() {
+  this.disabled = true;
+  this.textContent = 'Opening payment...';
+  const rzp = new Razorpay(options);
+  rzp.open();
+  rzp.on('payment.failed', function(response) {
+    document.getElementById('pay-btn').disabled = false;
+    document.getElementById('pay-btn').textContent = 'Retry Payment';
+    alert('Payment failed: ' + response.error.description);
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base/base.html" %}
+{% load humanize %}
+
+{% block title %}My Wishlist – ArtisanBazaar{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block content %}
+<div class="container-custom py-8">
+  <h1 class="font-display text-2xl font-bold text-brand-dark mb-6">My Wishlist</h1>
+
+  {% include "accounts/partials/account_nav.html" with active="wishlist" %}
+
+  <div class="mt-6">
+    {% if items %}
+    <p class="text-sm text-brand-muted mb-4">{{ items|length }} item{{ items|length|pluralize }} saved</p>
+    <div class="product-grid">
+      {% for item in items %}
+      {% include "components/product_card.html" with product=item.product %}
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="card text-center py-16 max-w-sm mx-auto">
+      <svg class="w-16 h-16 text-brand-muted mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+      </svg>
+      <p class="font-semibold text-brand-dark mb-2">Your wishlist is empty</p>
+      <p class="text-sm text-brand-muted mb-6">Save products you love and find them here anytime.</p>
+      <a href="/" class="btn-primary">Explore Products</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

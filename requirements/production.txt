@@ -1,0 +1,10 @@
+-r base.txt
+
+# WSGI server
+gunicorn==22.0.0
+
+# Production monitoring
+sentry-sdk[django]==2.13.0
+
+# Production DB
+psycopg2==2.9.9

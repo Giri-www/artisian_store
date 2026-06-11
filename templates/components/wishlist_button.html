@@ -1,0 +1,19 @@
+{% comment %}Standalone wishlist button for HTMX swap{% endcomment %}
+<button class="wishlist-btn absolute top-3 right-3 w-8 h-8 bg-white/90 backdrop-blur-sm rounded-full
+               flex items-center justify-center shadow-sm transition-all hover:bg-white hover:scale-110"
+        {% if user.is_authenticated %}
+        hx-post="{% url 'wishlist:toggle' product.id %}"
+        hx-target="#wishlist-btn-{{ product.id }}"
+        hx-swap="innerHTML"
+        {% else %}
+        onclick="window.location.href='{% url 'accounts:login' %}?next={{ request.path }}'"
+        {% endif %}
+        aria-label="{% if wishlisted %}Remove from wishlist{% else %}Add to wishlist{% endif %}">
+  <svg class="w-4 h-4 transition-colors {% if wishlisted %}text-red-500 fill-red-500{% else %}text-brand-dark{% endif %}"
+       viewBox="0 0 24 24"
+       {% if wishlisted %}fill="currentColor"{% else %}fill="none"{% endif %}
+       stroke="currentColor"
+       stroke-width="2">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+  </svg>
+</button>

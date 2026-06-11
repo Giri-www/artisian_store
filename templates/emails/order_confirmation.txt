@@ -1,0 +1,22 @@
+Hi {{ order.user.first_name|default:"there" }},
+
+Your ArtisanBazaar order has been confirmed!
+
+Order: {{ order.order_number }}
+
+Items:
+{% for item in order.items.all %}
+- {{ item.product_name }} x{{ item.quantity }}: ₹{{ item.total_price }}
+{% endfor %}
+
+Total Paid: ₹{{ order.total }}
+
+Delivering to:
+{{ order.shipping_address.full_name }}
+{{ order.shipping_address.line1 }}, {{ order.shipping_address.city }}
+{{ order.shipping_address.state_display }} – {{ order.shipping_address.pincode }}
+
+Track your order: https://artisanbazaar.in/orders/{{ order.order_number }}/
+
+Thank you for supporting India's artisans!
+ArtisanBazaar Team

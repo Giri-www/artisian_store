@@ -1,0 +1,27 @@
+{% load humanize %}
+<div class="border-b border-brand-border py-4 last:border-0">
+  <div class="flex items-center gap-3 mb-2">
+    <div class="w-8 h-8 rounded-full bg-primary-light flex items-center justify-center text-primary text-sm font-bold">
+      {{ review.user.first_name|first|upper|default:"U" }}
+    </div>
+    <div>
+      <p class="text-sm font-medium text-brand-dark">
+        {{ review.user.get_full_name|default:review.user.phone }}
+        {% if review.is_verified_purchase %}
+        <span class="badge badge-secondary ml-2 text-xs">Verified Purchase</span>
+        {% endif %}
+      </p>
+      <p class="text-xs text-brand-muted">{{ review.created_at|date:"d M Y" }}</p>
+    </div>
+    <div class="ml-auto flex gap-0.5">
+      {% for i in "12345" %}
+      <svg class="w-3.5 h-3.5 {% if forloop.counter <= review.rating %}star-filled{% else %}star-empty{% endif %}"
+           viewBox="0 0 20 20" fill="currentColor">
+        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+      </svg>
+      {% endfor %}
+    </div>
+  </div>
+  {% if review.title %}<p class="text-sm font-semibold text-brand-dark mb-1">{{ review.title }}</p>{% endif %}
+  {% if review.body %}<p class="text-sm text-brand-muted leading-relaxed">{{ review.body }}</p>{% endif %}
+</div>

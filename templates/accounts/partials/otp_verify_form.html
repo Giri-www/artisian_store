@@ -1,0 +1,46 @@
+{% load humanize %}
+<!-- OTP Verify Form (loaded via HTMX after phone submission) -->
+<div class="mt-6 pt-6 border-t border-brand-border">
+  <p class="text-sm text-brand-muted text-center mb-4">
+    OTP sent to <span class="font-semibold text-brand-dark">+91 {{ phone }}</span>
+  </p>
+  <form method="post" action="{% url 'accounts:verify_otp' %}"
+        hx-post="{% url 'accounts:verify_otp' %}"
+        hx-swap="none"
+        hx-on::after-request="if(event.detail.successful) window.location.href = event.detail.xhr.responseURL || '/'">
+    {% csrf_token %}
+    <input type="hidden" name="phone" value="{{ phone }}">
+    <div class="mb-4">
+      <label class="form-label text-center block">Enter 6-digit OTP</label>
+      <input type="text"
+             name="otp"
+             maxlength="6"
+             inputmode="numeric"
+             autocomplete="one-time-code"
+             pattern="[0-9]{6}"
+             placeholder="000000"
+             class="form-input text-center text-2xl tracking-[0.5em] font-mono"
+             autofocus
+             required>
+    </div>
+    <button type="submit" class="btn-primary w-full mb-3">Verify OTP</button>
+  </form>
+  <div class="text-center" x-data="{ cooldown: 30 }" x-init="
+    const timer = setInterval(() => {
+      cooldown--;
+      if (cooldown <= 0) { clearInterval(timer); }
+    }, 1000);">
+    <span x-show="cooldown > 0" class="text-xs text-brand-muted">
+      Resend OTP in <span x-text="cooldown" class="font-semibold text-brand-dark"></span>s
+    </span>
+    <button x-show="cooldown <= 0"
+            hx-post="{% url 'accounts:login' %}"
+            hx-vals='{"phone": "{{ phone }}"}'
+            hx-target="#otp-section"
+            hx-swap="innerHTML"
+            class="text-xs text-primary font-medium hover:underline"
+            style="display:none;">
+      Resend OTP
+    </button>
+  </div>
+</div>

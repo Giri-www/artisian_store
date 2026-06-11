@@ -1,0 +1,56 @@
+# Local SQLite development requirements
+# Excludes: psycopg2 (no PostgreSQL), redis/django-redis, boto3/s3, sentry-sdk
+
+# Core Django
+Django==5.0.6
+djangorestframework==3.15.2
+django-environ==0.11.2
+
+# Database (SQLite built-in, no psycopg2 needed)
+dj-database-url==2.2.0
+
+# Cache / Sessions (local memory — no Redis)
+# django-redis and redis excluded
+
+# Celery (eager mode, no broker needed)
+celery==5.4.0
+django-celery-beat==2.6.0
+django-celery-results==2.5.1
+
+# Image processing
+Pillow==10.4.0
+django-imagekit==5.0.0
+
+# Static files
+whitenoise==6.7.0
+
+# Storage (local filesystem only — no boto3/S3)
+django-storages==1.14.4
+
+# Authentication / Security
+django-axes==6.5.1
+django-ratelimit==4.1.0
+bleach==6.1.0
+
+# Payments
+razorpay==1.4.2
+
+# HTTP
+requests==2.32.3
+httpx==0.27.0
+
+# Utilities
+python-slugify==8.0.4
+Markdown==3.6
+qrcode==7.4.2
+
+# CORS
+django-cors-headers==4.4.0
+
+# Search helpers (python-Levenshtein excluded — requires C compiler/Visual Studio)
+fuzzywuzzy==0.18.0
+
+# Dev tools
+django-debug-toolbar==4.4.2
+django-extensions==3.2.3
+ipython==8.26.0

@@ -1,0 +1,32 @@
+{% load humanize %}
+{% if suggestions %}
+<div class="divide-y divide-brand-border">
+  {% for product in suggestions %}
+  <a href="{{ product.get_absolute_url }}"
+     class="flex items-center gap-3 px-4 py-2.5 hover:bg-primary-light transition-colors">
+    {% with img=product.primary_image %}
+    {% if img %}
+    <img src="{{ img.thumbnail.url }}" alt="{{ product.name }}"
+         class="w-10 h-12 object-cover rounded-lg flex-shrink-0"
+         width="40" height="48" loading="lazy">
+    {% else %}
+    <div class="w-10 h-12 bg-gray-100 rounded-lg flex-shrink-0"></div>
+    {% endif %}
+    {% endwith %}
+    <div class="flex-1 min-w-0">
+      <p class="text-sm font-medium text-brand-dark line-clamp-1">{{ product.name }}</p>
+      <p class="text-xs text-brand-muted">₹{{ product.sale_price|intcomma }}</p>
+    </div>
+  </a>
+  {% endfor %}
+  <a href="{% url 'search:search' %}?q={{ query }}"
+     class="block px-4 py-2.5 text-sm text-primary font-medium text-center hover:bg-primary-light transition-colors">
+    See all results for "{{ query }}"
+  </a>
+</div>
+{% elif query %}
+<div class="px-4 py-6 text-center">
+  <p class="text-sm text-brand-muted">No products found for "{{ query }}"</p>
+  <a href="{% url 'search:search' %}?q={{ query }}" class="text-sm text-primary font-medium mt-1 inline-block">Search anyway →</a>
+</div>
+{% endif %}

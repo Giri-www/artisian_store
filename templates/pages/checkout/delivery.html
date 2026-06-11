@@ -1,0 +1,114 @@
+{% extends "base/base.html" %}
+{% load humanize %}
+
+{% block title %}Delivery Options – ArtisanBazaar{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block content %}
+<div class="container-custom py-8 max-w-2xl mx-auto">
+  <!-- Checkout steps -->
+  <div class="flex items-center gap-2 text-sm mb-8">
+    <span class="text-brand-muted">1. Address</span>
+    <span class="text-brand-border">›</span>
+    <span class="font-semibold text-primary">2. Delivery</span>
+    <span class="text-brand-border">›</span>
+    <span class="text-brand-muted">3. Payment</span>
+  </div>
+
+  <h1 class="font-display text-2xl font-bold text-brand-dark mb-6">Choose Delivery Speed</h1>
+
+  <!-- Delivery address summary -->
+  <div class="card mb-6 flex items-start gap-3">
+    <svg class="w-5 h-5 text-primary mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+    </svg>
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center justify-between">
+        <p class="font-semibold text-brand-dark text-sm">{{ address.full_name }}</p>
+        <a href="{% url 'orders:checkout_address' %}" class="text-xs text-primary hover:underline">Change</a>
+      </div>
+      <p class="text-sm text-brand-muted mt-0.5">
+        {{ address.line1 }}{% if address.line2 %}, {{ address.line2 }}{% endif %},
+        {{ address.city }}, {{ address.get_state_display }} – {{ address.pincode }}
+      </p>
+      <p class="text-sm text-brand-muted">{{ address.phone }}</p>
+    </div>
+  </div>
+
+  <form method="post" x-data="{ selected: 'standard' }">
+    {% csrf_token %}
+
+    <div class="space-y-3 mb-6">
+      {% for option in shipping_options %}
+      <label class="card cursor-pointer hover:border-primary transition-colors flex items-start gap-3 p-4"
+             :class="selected === '{{ option.id }}' ? 'border-primary bg-primary-light' : ''">
+        <input type="radio" name="delivery_option" value="{{ option.id }}"
+               {% if forloop.first %}checked{% endif %}
+               @change="selected = '{{ option.id }}'"
+               class="mt-1 accent-primary">
+        <div class="flex-1">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-brand-dark">{{ option.name }}</span>
+            <span class="font-bold text-brand-dark">
+              {% if option.charge == 0 %}
+                <span class="text-green-600">FREE</span>
+              {% else %}
+                ₹{{ option.charge|floatformat:0 }}
+              {% endif %}
+            </span>
+          </div>
+          <p class="text-sm text-brand-muted mt-0.5">{{ option.description }}</p>
+          {% if option.id == 'standard' and option.charge == 0 %}
+          <p class="text-xs text-green-600 mt-1 font-medium">Free shipping on your order!</p>
+          {% endif %}
+        </div>
+      </label>
+      {% endfor %}
+    </div>
+
+    <!-- Order summary -->
+    <div class="card mb-6">
+      <h3 class="font-semibold text-brand-dark mb-4">Order Summary</h3>
+      <div class="space-y-2 text-sm">
+        {% for item in cart.items.all %}
+        <div class="flex items-center gap-3">
+          {% with item.product.primary_image as img %}
+          {% if img %}
+          <img src="{{ img.thumbnail.url }}" alt="{{ item.product.name }}"
+               class="w-12 h-12 object-cover rounded-lg flex-shrink-0">
+          {% else %}
+          <div class="w-12 h-12 bg-brand-bg rounded-lg flex-shrink-0"></div>
+          {% endif %}
+          {% endwith %}
+          <div class="flex-1 min-w-0">
+            <p class="text-brand-dark font-medium truncate">{{ item.product.name }}</p>
+            {% if item.variant %}
+            <p class="text-brand-muted text-xs">{{ item.variant }}</p>
+            {% endif %}
+            <p class="text-brand-muted text-xs">Qty: {{ item.quantity }}</p>
+          </div>
+          <p class="font-medium text-brand-dark flex-shrink-0">₹{{ item.get_total_price|floatformat:0|intcomma }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="border-t border-brand-border mt-4 pt-4 space-y-1.5 text-sm">
+        <div class="flex justify-between text-brand-muted">
+          <span>Subtotal</span>
+          <span>₹{{ subtotal|floatformat:2|intcomma }}</span>
+        </div>
+        <div class="flex justify-between text-brand-muted" id="shipping-display">
+          <span>Shipping</span>
+          <span x-text="selected === 'standard' ? '{% if shipping_options.0.charge == 0 %}FREE{% else %}₹{{ shipping_options.0.charge|floatformat:0 }}{% endif %}' : '₹99'">
+            {% if shipping_options.0.charge == 0 %}FREE{% else %}₹{{ shipping_options.0.charge|floatformat:0 }}{% endif %}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-primary w-full btn-lg">
+      Continue to Payment →
+    </button>
+  </form>
+</div>
+{% endblock %}
