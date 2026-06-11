@@ -20,14 +20,11 @@ urlpatterns = [
     # Admin
     path(getattr(settings, 'ADMIN_URL', 'admin/'), admin.site.urls),
 
-    # Core pages
-    path('', include('apps.products.urls.storefront')),
+    # Core pages and products
+    path('', include('apps.products.urls')),
 
     # Accounts
     path('accounts/', include('apps.accounts.urls')),
-
-    # Products
-    path('products/', include('apps.products.urls.products')),
 
     # Search
     path('search/', include('apps.search.urls')),
