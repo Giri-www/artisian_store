@@ -29,7 +29,10 @@ def order_detail(request, order_number):
         order_number=order_number,
         user=request.user
     )
-    return render(request, 'accounts/order_detail.html', {'order': order})
+    return render(request, 'accounts/order_detail.html', {
+        'order': order,
+        'order_statuses': ['PENDING', 'CONFIRMED', 'PROCESSING', 'SHIPPED', 'OUT_FOR_DELIVERY', 'DELIVERED'],
+    })
 
 
 @login_required

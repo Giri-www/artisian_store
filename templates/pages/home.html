@@ -308,6 +308,17 @@
       <p class="text-white/50 max-w-lg mx-auto">Every piece carries a story — of skill, tradition, and the artisan who made it</p>
     </div>
 
+    <div class="text-center mb-8">
+      <a href="{% url 'products:artisan_list' %}"
+         class="inline-flex items-center gap-2 text-sm font-semibold transition-colors"
+         style="color: rgba(212,175,55,0.8);"
+         onmouseenter="this.style.color='#D4AF37';"
+         onmouseleave="this.style.color='rgba(212,175,55,0.8)';">
+        Meet all our artisans
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       {% for artisan in featured_artisans %}
       <a href="{{ artisan.get_absolute_url }}"

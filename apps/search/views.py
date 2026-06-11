@@ -5,7 +5,7 @@ from django.db import connection
 from django.db.models import Prefetch, Q
 from django.shortcuts import render
 
-from apps.products.models import Product, ProductImage
+from apps.products.models import Product, ProductImage, Category
 
 
 def _is_postgres():
@@ -59,10 +59,28 @@ def search_view(request):
         paginator = Paginator(products, settings.PRODUCTS_PER_PAGE)
         products_page = paginator.get_page(request.GET.get('page', 1))
 
+    # Popular searches: top category names + featured product names, deduplicated
+    popular_searches = list(
+        Category.objects.filter(is_active=True)
+        .order_by('order', 'name')
+        .values_list('name', flat=True)[:5]
+    )
+    featured_terms = list(
+        Product.objects.filter(status='ACTIVE', is_featured=True)
+        .order_by('-created_at')
+        .values_list('name', flat=True)[:8]
+    )
+    seen = set(popular_searches)
+    for t in featured_terms:
+        if t not in seen and len(popular_searches) < 10:
+            popular_searches.append(t)
+            seen.add(t)
+
     return render(request, 'pages/search.html', {
         'query': q,
         'products': products_page,
         'total_count': total_count,
+        'popular_searches': popular_searches,
     })
 
 

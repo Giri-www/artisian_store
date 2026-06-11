@@ -74,6 +74,8 @@ class Artisan(models.Model):
     craft_type = models.CharField(_('craft type'), max_length=200)
     years_of_experience = models.PositiveIntegerField(_('years of experience'), default=0)
     is_featured = models.BooleanField(_('featured'), default=False)
+    is_verified = models.BooleanField(_('verified'), default=False)
+    awards = models.TextField(_('awards & recognition'), blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

@@ -298,6 +298,21 @@
       </div>
 
       <div class="p-4" style="border-top: 1px solid var(--border);">
+        <p class="text-2xs font-bold uppercase tracking-[0.14em] px-2 mb-3" style="color: var(--muted);">Explore</p>
+        <a href="{% url 'products:artisan_list' %}"
+           class="flex items-center gap-3 px-3 py-3 text-sm font-medium rounded-xl transition-all mb-0.5"
+           style="color: var(--brown);"
+           @click="mobileMenuOpen = false"
+           onmouseenter="this.style.background='#FAE8E0'; this.style.color='#C65D3B';"
+           onmouseleave="this.style.background=''; this.style.color='#4A342A';">
+          <svg class="w-4 h-4 flex-shrink-0 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          Meet Our Artisans
+        </a>
+      </div>
+
+      <div class="p-4" style="border-top: 1px solid var(--border);">
         <p class="text-2xs font-bold uppercase tracking-[0.14em] px-2 mb-3" style="color: var(--muted);">Account</p>
         {% if user.is_authenticated %}
         <a href="{% url 'accounts:dashboard' %}" class="flex items-center gap-3 px-3 py-3 text-sm font-medium rounded-xl transition-all" style="color: var(--brown);" onmouseenter="this.style.background='#FAE8E0';" onmouseleave="this.style.background='';">My Account</a>

@@ -10,6 +10,7 @@ from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.db.models import Prefetch, Q
 from django.http import JsonResponse
 from django.shortcuts import render, get_object_or_404
+from django.db import models
 from django.views.decorators.cache import cache_page
 from django.views.decorators.vary import vary_on_headers
 
@@ -220,6 +221,18 @@ def _get_rating_breakdown(product) -> dict:
     for row in qs:
         breakdown[row['rating']] = row['count']
     return breakdown
+
+
+def artisan_list(request):
+    """All artisans page."""
+    artisans = (
+        Artisan.objects.prefetch_related('products')
+        .annotate(product_count=models.Count('products', filter=models.Q(products__status='ACTIVE')))
+        .order_by('-is_featured', 'name')
+    )
+    return render(request, 'pages/artisans.html', {
+        'artisans': artisans,
+    })
 
 
 def artisan_detail(request, slug):
