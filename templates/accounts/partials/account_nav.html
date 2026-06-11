@@ -1,10 +1,4 @@
 <nav class="flex gap-1 flex-wrap border-b border-brand-border">
-  {% with items="profile:My Profile,orders:Orders,addresses:Addresses,wishlist:Wishlist,notifications:Notifications" %}
-  {% for item in items.split %}
-  {% with parts=item.split:':' %}
-  {% endwith %}
-  {% endfor %}
-  {% endwith %}
   <a href="{% url 'accounts:profile' %}"
      class="px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors
             {% if active == 'profile' %}border-primary text-primary{% else %}border-transparent text-brand-muted hover:text-brand-dark hover:border-brand-border{% endif %}">
