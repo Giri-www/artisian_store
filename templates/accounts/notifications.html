@@ -1,13 +1,16 @@
 {% extends "base/base.html" %}
 {% load humanize %}
 
-{% block title %}Notifications – ArtisanBazaar{% endblock %}
+{% block title %}Notifications – Artisan Store{% endblock %}
 {% block robots %}noindex, nofollow{% endblock %}
 
 {% block content %}
 <div class="container-custom py-8 max-w-2xl mx-auto">
-  <div class="flex items-center justify-between mb-6">
-    <h1 class="font-display text-2xl font-bold text-brand-dark">Notifications</h1>
+  <div class="flex items-end justify-between mb-6">
+    <div>
+      <span class="section-eyebrow">Account</span>
+      <h1 class="font-display font-bold text-2xl" style="color: var(--brown); letter-spacing:-0.025em;">Notifications</h1>
+    </div>
     {% if notifications %}
     <a href="{% url 'notifications:mark_all_read' %}"
        class="text-sm text-primary hover:underline"

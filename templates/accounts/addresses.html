@@ -1,11 +1,15 @@
 {% extends "base/base.html" %}
 
-{% block title %}My Addresses – ArtisanBazaar{% endblock %}
+{% block title %}My Addresses – Artisan Store{% endblock %}
 {% block robots %}noindex, nofollow{% endblock %}
 
 {% block content %}
 <div class="container-custom py-8 max-w-2xl mx-auto">
-  <h1 class="font-display text-2xl font-bold text-brand-dark mb-6">My Addresses</h1>
+  <!-- Page header -->
+  <div class="mb-6">
+    <span class="section-eyebrow">Account</span>
+    <h1 class="font-display font-bold text-2xl" style="color: var(--brown); letter-spacing:-0.025em;">My Addresses</h1>
+  </div>
 
   {% include "accounts/partials/account_nav.html" with active="addresses" %}
 

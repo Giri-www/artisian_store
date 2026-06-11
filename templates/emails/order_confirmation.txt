@@ -1,6 +1,6 @@
 Hi {{ order.user.first_name|default:"there" }},
 
-Your ArtisanBazaar order has been confirmed!
+Your Artisan Store order has been confirmed!
 
 Order: {{ order.order_number }}
 
@@ -16,7 +16,7 @@ Delivering to:
 {{ order.shipping_address.line1 }}, {{ order.shipping_address.city }}
 {{ order.shipping_address.state_display }} – {{ order.shipping_address.pincode }}
 
-Track your order: https://artisanbazaar.in/orders/{{ order.order_number }}/
+Track your order: https://Artisan Store.in/orders/{{ order.order_number }}/
 
 Thank you for supporting India's artisans!
-ArtisanBazaar Team
+Artisan Store Team

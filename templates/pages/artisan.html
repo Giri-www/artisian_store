@@ -1,7 +1,7 @@
 {% extends "base/base.html" %}
 {% load humanize %}
 
-{% block title %}{{ artisan.name }} – Indian Artisan | ArtisanBazaar{% endblock %}
+{% block title %}{{ artisan.name }} – Indian Artisan | Artisan Store{% endblock %}
 {% block meta_description %}Discover handcrafted products by {{ artisan.name }}, a skilled {{ artisan.craft_type }} artisan from {{ artisan.city }}, {{ artisan.state }}.{% endblock %}
 {% block canonical %}{% url 'products:artisan' artisan.slug %}{% endblock %}
 

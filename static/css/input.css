@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -68,7 +68,7 @@
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
   body {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'DM Sans', system-ui, sans-serif;
     background-color: var(--bg);
     color: var(--text);
     -webkit-font-smoothing: antialiased;
@@ -76,10 +76,10 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Cormorant Garamond', Georgia, serif;
     font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
     color: var(--text);
   }
 
@@ -276,22 +276,53 @@
 
   /* ── Section Typography ── */
   .section-eyebrow {
-    @apply block text-xs font-bold uppercase tracking-widest mb-3;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
     color: var(--terra);
+    margin-bottom: 14px;
+  }
+  .section-eyebrow::before, .section-eyebrow::after {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.4;
   }
 
   .section-title {
-    font-family: 'Playfair Display', serif;
-    @apply font-bold;
-    font-size: clamp(1.6rem, 3vw, 2.5rem);
-    line-height: 1.15;
-    letter-spacing: -0.03em;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: clamp(1.9rem, 3.5vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
     color: var(--text);
   }
 
   .section-subtitle {
     @apply mt-3 text-base leading-relaxed max-w-2xl;
     color: var(--muted);
+    font-style: normal;
+  }
+
+  /* ── Craft placeholder ── */
+  .craft-placeholder {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #F5EDE8 0%, #EDE0D5 100%);
+  }
+  .craft-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Ccircle cx='40' cy='40' r='30' stroke='%23C65D3B' stroke-opacity='0.07' stroke-width='1'/%3E%3Ccircle cx='40' cy='40' r='20' stroke='%23C65D3B' stroke-opacity='0.05' stroke-width='1'/%3E%3Ccircle cx='40' cy='40' r='10' stroke='%23C65D3B' stroke-opacity='0.08' stroke-width='1'/%3E%3Cline x1='10' y1='40' x2='70' y2='40' stroke='%23C65D3B' stroke-opacity='0.04' stroke-width='1'/%3E%3Cline x1='40' y1='10' x2='40' y2='70' stroke='%23C65D3B' stroke-opacity='0.04' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
   }
 
   /* ── Stars ── */
@@ -425,6 +456,75 @@
   /* ── No scrollbar ── */
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+
+  /* ── Premium Craft Placeholder ── */
+  .craft-tile {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #2C1810 0%, #1A0E08 100%);
+  }
+  .craft-tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 30% 70%, rgba(198,93,59,0.18) 0%, transparent 55%),
+      radial-gradient(circle at 75% 25%, rgba(212,175,55,0.12) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .craft-tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M20 20 L40 0 L40 40 Z'/%3E%3Cpath d='M0 0 L20 20 L0 40 Z'/%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* ── Section Eyebrow Premium ── */
+  .eyebrow-premium {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 12px;
+  }
+  .eyebrow-premium::before, .eyebrow-premium::after {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--terra);
+    opacity: 0.5;
+  }
+
+  /* ── Luxury Divider ── */
+  .luxury-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 auto;
+  }
+  .luxury-divider::before, .luxury-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border-strong), transparent);
+  }
+
+  /* ── Premium Section Header ── */
+  .section-header-premium {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+  .section-header-premium .section-title {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-style: italic;
+    font-weight: 600;
+  }
 }
 
 /* ═══════════════════════════════════════════
@@ -465,7 +565,7 @@
   .animate-marquee { animation: marquee 40s linear infinite; }
 
   .stat-number {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Cormorant Garamond', Georgia, serif;
     font-weight: 700;
     letter-spacing: -0.04em;
     line-height: 1;

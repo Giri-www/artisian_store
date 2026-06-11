@@ -1,4 +1,4 @@
-Hi {{ order.user.first_name|default:"there" }},
+﻿Hi {{ order.user.first_name|default:"there" }},
 
 Your order {{ order.order_number }} has been shipped!
 
@@ -6,4 +6,4 @@ Courier: {{ order.courier_name }}
 AWB: {{ order.awb_number }}
 Track: {{ order.tracking_url }}
 
-ArtisanBazaar Team
+Artisan Store Team

@@ -88,9 +88,12 @@
         <img src="{{ img.thumbnail.url }}" alt="{{ product.name }}"
              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-108" loading="eager">
         {% else %}
-        <div class="w-full h-full flex items-center justify-center"
-             style="background: linear-gradient(135deg, rgba(198,93,59,0.2), rgba(212,175,55,0.15));">
-          <span class="text-4xl opacity-40">🏺</span>
+        <div class="w-full h-full flex items-center justify-center relative" style="background: linear-gradient(145deg, rgba(44,24,16,0.9), rgba(26,14,8,0.95));">
+          <svg class="w-2/5 h-2/5 opacity-20" viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 8C40 8 18 18 16 36C15 46 18 54 25 60C29 64 34 66 37 70C38 74 38 80 40 86C42 80 42 74 43 70C46 66 51 64 55 60C62 54 65 46 64 36C62 18 40 8 40 8Z" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="40" cy="44" r="12" stroke="#C65D3B" stroke-width="1.5"/>
+            <ellipse cx="40" cy="88" rx="12" ry="3" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+          </svg>
         </div>
         {% endif %}
         {% endwith %}
@@ -101,11 +104,48 @@
         </div>
       </a>
       {% empty %}
-      {% for placeholder in "1234" %}
-      <div class="rounded-2xl flex items-center justify-center border" style="aspect-ratio:1/1; border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.04);">
-        <span class="text-5xl opacity-30">🏺</span>
+      <!-- Premium craft illustration tiles -->
+      <div class="rounded-2xl overflow-hidden border" style="aspect-ratio:1/1; border-color: rgba(255,255,255,0.08); background: linear-gradient(145deg, #3D1F0F, #2C1810);">
+        <div class="w-full h-full flex items-center justify-center relative">
+          <svg class="w-3/5 h-3/5 opacity-20" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 10C50 10 25 22 20 40C18 48 20 56 26 62C30 66 36 68 40 72C42 76 42 82 50 90C58 82 58 76 60 72C64 68 70 66 74 62C80 56 82 48 80 40C75 22 50 10 50 10Z" stroke="#D4AF37" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="50" cy="52" r="14" stroke="#C65D3B" stroke-width="1.5"/>
+            <circle cx="50" cy="52" r="6" fill="rgba(212,175,55,0.15)"/>
+            <path d="M20 40 Q35 35 50 38 Q65 35 80 40" stroke="#D4AF37" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
+            <path d="M50 8V20M50 84V96M15 52H30M70 52H85" stroke="#C65D3B" stroke-width="1" stroke-linecap="round" opacity="0.3"/>
+          </svg>
+        </div>
       </div>
-      {% endfor %}
+      <div class="rounded-2xl overflow-hidden border" style="aspect-ratio:1/1; border-color: rgba(255,255,255,0.08); background: linear-gradient(145deg, #2A1A10, #1A0E08);">
+        <div class="w-full h-full flex items-center justify-center">
+          <svg class="w-3/5 h-3/5 opacity-20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="20" width="60" height="60" rx="2" stroke="#D4AF37" stroke-width="1.5"/>
+            <path d="M20 35H80M20 50H80M20 65H80M35 20V80M50 20V80M65 20V80" stroke="#D4AF37" stroke-width="0.75" stroke-linecap="round" opacity="0.4"/>
+            <circle cx="50" cy="50" r="20" stroke="#C65D3B" stroke-width="1.5"/>
+            <path d="M38 38L62 62M62 38L38 62" stroke="#C65D3B" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
+          </svg>
+        </div>
+      </div>
+      <div class="rounded-2xl overflow-hidden border" style="aspect-ratio:1/1; border-color: rgba(255,255,255,0.08); background: linear-gradient(145deg, #321508, #241008);">
+        <div class="w-full h-full flex items-center justify-center">
+          <svg class="w-3/5 h-3/5 opacity-20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 15L57 35H78L62 47L68 67L50 55L32 67L38 47L22 35H43Z" stroke="#D4AF37" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="50" cy="50" r="30" stroke="#C65D3B" stroke-width="1" opacity="0.3"/>
+            <circle cx="50" cy="50" r="10" stroke="#C65D3B" stroke-width="1" opacity="0.4"/>
+          </svg>
+        </div>
+      </div>
+      <div class="rounded-2xl overflow-hidden border" style="aspect-ratio:1/1; border-color: rgba(255,255,255,0.08); background: linear-gradient(145deg, #2C1A0A, #1E1206);">
+        <div class="w-full h-full flex items-center justify-center">
+          <svg class="w-3/5 h-3/5 opacity-20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 20C38 20 28 30 28 42C28 54 38 60 50 72C62 60 72 54 72 42C72 30 62 20 50 20Z" stroke="#C65D3B" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M50 20V72" stroke="#D4AF37" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
+            <path d="M28 42H72" stroke="#D4AF37" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
+            <ellipse cx="50" cy="80" rx="16" ry="4" stroke="#D4AF37" stroke-width="1" opacity="0.3"/>
+            <circle cx="50" cy="42" r="8" stroke="#D4AF37" stroke-width="1"/>
+          </svg>
+        </div>
+      </div>
       {% endfor %}
     </div>
   </div>
@@ -121,24 +161,24 @@
 <!-- ═══════════════════════════════════════════
    2. STATS STRIP
 ═══════════════════════════════════════════ -->
-<section style="background: linear-gradient(135deg, #C65D3B, #A64A2A);">
+<section style="background: linear-gradient(135deg, #1A0E08 0%, #2C1810 50%, #1A1208 100%); border-top: 1px solid rgba(212,175,55,0.15); border-bottom: 1px solid rgba(212,175,55,0.15);">
   <div class="container-custom">
-    <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/15 divide-y md:divide-y-0">
-      <div class="flex flex-col items-center text-center py-7 px-4">
-        <span class="stat-number text-3xl md:text-4xl text-white">500+</span>
-        <span class="text-xs font-semibold uppercase tracking-widest mt-1.5 text-white/65">Artisan Makers</span>
+    <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0" style="--tw-divide-opacity:1; border-color: rgba(255,255,255,0.07);">
+      <div class="flex flex-col items-center text-center py-9 px-4">
+        <span class="stat-number text-4xl md:text-5xl" style="color: #D4AF37;">500+</span>
+        <span class="text-xs font-medium uppercase tracking-widest mt-2" style="color: rgba(255,255,255,0.45); letter-spacing: 0.15em;">Artisan Makers</span>
       </div>
-      <div class="flex flex-col items-center text-center py-7 px-4">
-        <span class="stat-number text-3xl md:text-4xl text-white">28</span>
-        <span class="text-xs font-semibold uppercase tracking-widest mt-1.5 text-white/65">Indian States</span>
+      <div class="flex flex-col items-center text-center py-9 px-4">
+        <span class="stat-number text-4xl md:text-5xl text-white">28</span>
+        <span class="text-xs font-medium uppercase tracking-widest mt-2" style="color: rgba(255,255,255,0.45); letter-spacing: 0.15em;">Indian States</span>
       </div>
-      <div class="flex flex-col items-center text-center py-7 px-4">
-        <span class="stat-number text-3xl md:text-4xl text-white">10k+</span>
-        <span class="text-xs font-semibold uppercase tracking-widest mt-1.5 text-white/65">Happy Customers</span>
+      <div class="flex flex-col items-center text-center py-9 px-4">
+        <span class="stat-number text-4xl md:text-5xl text-white">10k+</span>
+        <span class="text-xs font-medium uppercase tracking-widest mt-2" style="color: rgba(255,255,255,0.45); letter-spacing: 0.15em;">Happy Customers</span>
       </div>
-      <div class="flex flex-col items-center text-center py-7 px-4">
-        <span class="stat-number text-3xl md:text-4xl text-white">4.8★</span>
-        <span class="text-xs font-semibold uppercase tracking-widest mt-1.5 text-white/65">Avg. Rating</span>
+      <div class="flex flex-col items-center text-center py-9 px-4">
+        <span class="stat-number text-4xl md:text-5xl" style="color: #D4AF37;">4.8</span>
+        <span class="text-xs font-medium uppercase tracking-widest mt-2" style="color: rgba(255,255,255,0.45); letter-spacing: 0.15em;">Average Rating</span>
       </div>
     </div>
   </div>
@@ -149,7 +189,7 @@
    3. CATEGORY SHOWCASE — Editorial grid
 ═══════════════════════════════════════════ -->
 <section class="container-custom py-20">
-  <div class="text-center mb-12">
+  <div class="text-center mb-14">
     <span class="section-eyebrow">Browse by Craft</span>
     <h2 class="section-title">Shop by Category</h2>
     <p class="section-subtitle mx-auto">Explore curated collections from India's richest craft traditions</p>
@@ -166,8 +206,13 @@
       {% if category.image %}
       <img src="{{ category.image.url }}" alt="{{ category.name }}" class="w-full h-full object-cover transition-transform duration-600 group-hover:scale-105">
       {% else %}
-      <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary-light to-accent-light">
-        <span class="text-8xl opacity-60">🏺</span>
+      <div class="w-full h-full flex items-center justify-center" style="background: linear-gradient(145deg, #FAE8E0 0%, #F0D8C8 100%);">
+        <svg class="w-1/3 h-1/3 opacity-25" viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 8C40 8 18 18 16 36C15 46 18 54 25 60C29 64 34 66 37 70C38 74 38 80 40 86C42 80 42 74 43 70C46 66 51 64 55 60C62 54 65 46 64 36C62 18 40 8 40 8Z" stroke="#C65D3B" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="40" cy="44" r="12" stroke="#C65D3B" stroke-width="1.5"/>
+          <path d="M16 36 Q28 30 40 33 Q52 30 64 36" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="40" cy="88" rx="12" ry="3" stroke="#C65D3B" stroke-width="1" opacity="0.5"/>
+        </svg>
       </div>
       {% endif %}
       <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(44,24,16,0.8) 0%, transparent 50%);"></div>
@@ -189,8 +234,13 @@
       {% if category.image %}
       <img src="{{ category.image.url }}" alt="{{ category.name }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-108" loading="lazy">
       {% else %}
-      <div class="w-full h-full flex items-center justify-center" style="background: linear-gradient(135deg, #FAE8E0, #FBF5DC);">
-        <span class="text-5xl opacity-60">🎨</span>
+      <div class="w-full h-full flex items-center justify-center" style="background: linear-gradient(145deg, #F5EDE8 0%, #EDE0D5 100%);">
+        <svg class="w-1/3 h-1/3 opacity-20" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="22" stroke="#C65D3B" stroke-width="1.5"/>
+          <circle cx="30" cy="30" r="14" stroke="#C65D3B" stroke-width="1"/>
+          <circle cx="30" cy="30" r="6" fill="rgba(198,93,59,0.15)"/>
+          <path d="M8 30H52M30 8V52" stroke="#D4AF37" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+        </svg>
       </div>
       {% endif %}
       <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(44,24,16,0.75) 0%, transparent 55%);"></div>
@@ -212,8 +262,13 @@
       {% if category.image %}
       <img src="{{ category.image.url }}" alt="{{ category.name }}" class="w-full h-full object-cover" loading="lazy">
       {% else %}
-      <div class="w-full h-full flex items-center justify-center" style="background: linear-gradient(135deg, #FAE8E0, #FBF5DC);">
-        <span class="text-5xl opacity-60">🎨</span>
+      <div class="w-full h-full flex items-center justify-center" style="background: linear-gradient(145deg, #F5EDE8 0%, #EDE0D5 100%);">
+        <svg class="w-1/3 h-1/3 opacity-20" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="22" stroke="#C65D3B" stroke-width="1.5"/>
+          <circle cx="30" cy="30" r="14" stroke="#C65D3B" stroke-width="1"/>
+          <circle cx="30" cy="30" r="6" fill="rgba(198,93,59,0.15)"/>
+          <path d="M8 30H52M30 8V52" stroke="#D4AF37" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+        </svg>
       </div>
       {% endif %}
       <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(44,24,16,0.75) 0%, transparent 55%);"></div>
@@ -300,12 +355,11 @@
 
   <div class="container-custom relative z-10">
     <div class="text-center mb-14">
-      <span class="inline-block text-xs font-bold uppercase tracking-widest mb-4" style="color: #D4AF37;">The People Behind</span>
-      <h2 class="font-display font-bold text-white mb-4"
-          style="font-size: clamp(1.75rem, 3.5vw, 2.75rem); letter-spacing: -0.03em;">
+      <span class="section-eyebrow" style="color: #D4AF37;">The People Behind</span>
+      <h2 class="section-title text-white mb-4" style="color: #FAF8F5;">
         Stories Behind the Craft
       </h2>
-      <p class="text-white/50 max-w-lg mx-auto">Every piece carries a story — of skill, tradition, and the artisan who made it</p>
+      <p class="text-white/50 max-w-lg mx-auto mt-3">Every piece carries a story — of skill, tradition, and the artisan who made it</p>
     </div>
 
     <div class="text-center mb-8">
@@ -332,9 +386,15 @@
                class="w-full h-full object-cover transition-transform duration-600 group-hover:scale-105"
                loading="lazy" width="400" height="500">
           {% else %}
-          <div class="w-full h-full flex items-center justify-center"
-               style="background: linear-gradient(135deg, rgba(198,93,59,0.25), rgba(212,175,55,0.15));">
-            <span class="text-7xl opacity-40">👨‍🎨</span>
+          <div class="w-full h-full flex items-center justify-center relative overflow-hidden"
+               style="background: linear-gradient(145deg, rgba(44,24,16,0.9), rgba(26,14,8,0.95));">
+            <div class="absolute inset-0" style="background: radial-gradient(circle at 50% 60%, rgba(198,93,59,0.15) 0%, transparent 65%);"></div>
+            <svg class="w-1/3 h-1/3 opacity-25 relative z-10" viewBox="0 0 60 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="16" r="10" stroke="#D4AF37" stroke-width="1.5"/>
+              <path d="M14 36C14 28 20 24 30 24C40 24 46 28 46 36L44 60H16L14 36Z" stroke="#D4AF37" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M22 44C22 44 18 52 16 60M38 44C38 44 42 52 44 60" stroke="#C65D3B" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+              <path d="M10 36C6 36 4 40 6 44C8 48 14 46 14 36M50 36C54 36 56 40 54 44C52 48 46 46 46 36" stroke="#D4AF37" stroke-width="1" opacity="0.4"/>
+            </svg>
           </div>
           {% endif %}
         </div>
@@ -435,7 +495,7 @@
 ═══════════════════════════════════════════ -->
 <section class="py-20" style="background: var(--bg-alt);">
   <div class="container-custom">
-    <div class="text-center mb-12">
+    <div class="text-center mb-14">
       <span class="section-eyebrow">Social Proof</span>
       <h2 class="section-title">What Our Customers Say</h2>
       <p class="section-subtitle mx-auto">Real stories from art lovers across India</p>
@@ -500,25 +560,42 @@
   <div class="text-center mb-14">
     <span class="section-eyebrow">Our Promise</span>
     <h2 class="section-title">Why Choose Artisan Store?</h2>
+    <p class="section-subtitle mx-auto">Built on trust, tradition, and a passion for Indian craft</p>
   </div>
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-    <div class="text-center p-6 rounded-3xl transition-all duration-300 hover:-translate-y-1" style="background: var(--bg-alt);">
-      <div class="text-4xl mb-4">🤝</div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+    <div class="text-center p-7 rounded-3xl transition-all duration-300 hover:-translate-y-2 hover:shadow-lg group" style="background: var(--bg-alt);">
+      <div class="w-14 h-14 mx-auto mb-5 rounded-2xl flex items-center justify-center transition-colors duration-300" style="background: var(--terra-light);">
+        <svg class="w-7 h-7 transition-colors duration-300" style="color: var(--terra);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11"/>
+        </svg>
+      </div>
       <h3 class="font-display font-semibold text-base mb-2" style="color: var(--brown);">Direct from Artisans</h3>
       <p class="text-sm leading-relaxed" style="color: var(--muted);">No middlemen — we work directly with craftspeople</p>
     </div>
-    <div class="text-center p-6 rounded-3xl transition-all duration-300 hover:-translate-y-1" style="background: var(--bg-alt);">
-      <div class="text-4xl mb-4">🛡️</div>
+    <div class="text-center p-7 rounded-3xl transition-all duration-300 hover:-translate-y-2 hover:shadow-lg group" style="background: var(--bg-alt);">
+      <div class="w-14 h-14 mx-auto mb-5 rounded-2xl flex items-center justify-center" style="background: var(--gold-light);">
+        <svg class="w-7 h-7" style="color: var(--gold-dark);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+        </svg>
+      </div>
       <h3 class="font-display font-semibold text-base mb-2" style="color: var(--brown);">Authenticity Guarantee</h3>
       <p class="text-sm leading-relaxed" style="color: var(--muted);">Every product is verified handmade and genuine</p>
     </div>
-    <div class="text-center p-6 rounded-3xl transition-all duration-300 hover:-translate-y-1" style="background: var(--bg-alt);">
-      <div class="text-4xl mb-4">🚚</div>
+    <div class="text-center p-7 rounded-3xl transition-all duration-300 hover:-translate-y-2 hover:shadow-lg group" style="background: var(--bg-alt);">
+      <div class="w-14 h-14 mx-auto mb-5 rounded-2xl flex items-center justify-center" style="background: #EDF4FF;">
+        <svg class="w-7 h-7" style="color: #2563EB;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
+        </svg>
+      </div>
       <h3 class="font-display font-semibold text-base mb-2" style="color: var(--brown);">Pan-India Delivery</h3>
       <p class="text-sm leading-relaxed" style="color: var(--muted);">Fast and careful packaging to your doorstep</p>
     </div>
-    <div class="text-center p-6 rounded-3xl transition-all duration-300 hover:-translate-y-1" style="background: var(--bg-alt);">
-      <div class="text-4xl mb-4">💚</div>
+    <div class="text-center p-7 rounded-3xl transition-all duration-300 hover:-translate-y-2 hover:shadow-lg group" style="background: var(--bg-alt);">
+      <div class="w-14 h-14 mx-auto mb-5 rounded-2xl flex items-center justify-center" style="background: #ECFDF5;">
+        <svg class="w-7 h-7" style="color: #059669;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/>
+        </svg>
+      </div>
       <h3 class="font-display font-semibold text-base mb-2" style="color: var(--brown);">Support Livelihoods</h3>
       <p class="text-sm leading-relaxed" style="color: var(--muted);">Your purchase empowers artisan families</p>
     </div>

@@ -1,30 +1,35 @@
-<nav class="flex gap-1 flex-wrap border-b border-brand-border">
+<nav class="flex gap-1.5 flex-wrap p-1.5 rounded-2xl border" style="background: var(--bg-alt); border-color: var(--border);" aria-label="Account">
   <a href="{% url 'accounts:profile' %}"
-     class="px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors
-            {% if active == 'profile' %}border-primary text-primary{% else %}border-transparent text-brand-muted hover:text-brand-dark hover:border-brand-border{% endif %}">
+     class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-200
+            {% if active == 'profile' %}bg-white text-primary shadow-sm{% else %}text-brand-muted hover:text-brand-dark hover:bg-white/60{% endif %}">
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
     Profile
   </a>
   <a href="{% url 'orders:order_list' %}"
-     class="px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors
-            {% if active == 'orders' %}border-primary text-primary{% else %}border-transparent text-brand-muted hover:text-brand-dark hover:border-brand-border{% endif %}">
+     class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-200
+            {% if active == 'orders' %}bg-white text-primary shadow-sm{% else %}text-brand-muted hover:text-brand-dark hover:bg-white/60{% endif %}">
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg>
     Orders
   </a>
   <a href="{% url 'accounts:addresses' %}"
-     class="px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors
-            {% if active == 'addresses' %}border-primary text-primary{% else %}border-transparent text-brand-muted hover:text-brand-dark hover:border-brand-border{% endif %}">
+     class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-200
+            {% if active == 'addresses' %}bg-white text-primary shadow-sm{% else %}text-brand-muted hover:text-brand-dark hover:bg-white/60{% endif %}">
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
     Addresses
   </a>
   <a href="{% url 'wishlist:list' %}"
-     class="px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors
-            {% if active == 'wishlist' %}border-primary text-primary{% else %}border-transparent text-brand-muted hover:text-brand-dark hover:border-brand-border{% endif %}">
+     class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-200
+            {% if active == 'wishlist' %}bg-white text-primary shadow-sm{% else %}text-brand-muted hover:text-brand-dark hover:bg-white/60{% endif %}">
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
     Wishlist
   </a>
   <a href="{% url 'notifications:list' %}"
-     class="px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors relative
-            {% if active == 'notifications' %}border-primary text-primary{% else %}border-transparent text-brand-muted hover:text-brand-dark hover:border-brand-border{% endif %}">
+     class="relative inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-200
+            {% if active == 'notifications' %}bg-white text-primary shadow-sm{% else %}text-brand-muted hover:text-brand-dark hover:bg-white/60{% endif %}">
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>
     Notifications
     {% if unread_notifications_count %}
-    <span class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-primary text-white text-[10px] rounded-full flex items-center justify-center font-bold">
+    <span class="absolute -top-1 -right-1 w-4 h-4 bg-primary text-white text-[10px] rounded-full flex items-center justify-center font-bold">
       {{ unread_notifications_count }}
     </span>
     {% endif %}
