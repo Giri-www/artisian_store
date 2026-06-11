@@ -28,7 +28,7 @@ def get_featured_products():
             Product.objects.filter(is_featured=True, status='ACTIVE')
             .select_related('category')
             .prefetch_related(
-                Prefetch('images', queryset=ProductImage.objects.filter(is_primary=True))
+                Prefetch('images', queryset=ProductImage.objects.order_by('-is_primary', 'order'))
             )
             .only(
                 'id', 'name', 'slug', 'sale_price', 'original_price',
@@ -49,7 +49,7 @@ def get_new_arrivals():
             Product.objects.filter(is_new=True, status='ACTIVE')
             .select_related('category')
             .prefetch_related(
-                Prefetch('images', queryset=ProductImage.objects.filter(is_primary=True))
+                Prefetch('images', queryset=ProductImage.objects.order_by('-is_primary', 'order'))
             )
             .order_by('-created_at')[:12]
         )
@@ -65,7 +65,7 @@ def homepage(request):
     bestsellers = list(
         Product.objects.filter(is_bestseller=True, status='ACTIVE')
         .select_related('category')
-        .prefetch_related(Prefetch('images', queryset=ProductImage.objects.filter(is_primary=True)))
+        .prefetch_related(Prefetch('images', queryset=ProductImage.objects.order_by('-is_primary', 'order')))
         .order_by('-sold_count')[:8]
     )
 
@@ -86,7 +86,7 @@ def category_list(request, slug):
         status='ACTIVE',
         category=category
     ).select_related('category', 'artisan').prefetch_related(
-        Prefetch('images', queryset=ProductImage.objects.filter(is_primary=True))
+        Prefetch('images', queryset=ProductImage.objects.order_by('-is_primary', 'order'))
     )
 
     # Filters
@@ -189,7 +189,7 @@ def product_detail(request, slug):
         Product.objects.filter(status='ACTIVE', category=product.category)
         .exclude(pk=product.pk)
         .select_related('category')
-        .prefetch_related(Prefetch('images', queryset=ProductImage.objects.filter(is_primary=True)))
+        .prefetch_related(Prefetch('images', queryset=ProductImage.objects.order_by('-is_primary', 'order')))
         .order_by('-sold_count')[:8]
     )
 
@@ -241,7 +241,7 @@ def artisan_detail(request, slug):
     products = (
         Product.objects.filter(artisan=artisan, status='ACTIVE')
         .select_related('category')
-        .prefetch_related(Prefetch('images', queryset=ProductImage.objects.filter(is_primary=True)))
+        .prefetch_related(Prefetch('images', queryset=ProductImage.objects.order_by('-is_primary', 'order')))
         .order_by('-created_at')
     )
     paginator = Paginator(products, settings.PRODUCTS_PER_PAGE)

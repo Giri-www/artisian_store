@@ -264,6 +264,61 @@ class ProductImage(models.Model):
         super().save(*args, **kwargs)
 
 
+class PromoBanner(models.Model):
+    """
+    Admin-managed promotional banner shown site-wide.
+    Only one banner is active at a time (enforced in save).
+    """
+    THEME_CHOICES = [
+        ('festive',  'Festive — Gold & Terra'),
+        ('summer',   'Summer — Teal & Amber'),
+        ('monsoon',  'Monsoon — Blue & Indigo'),
+        ('winter',   'Winter — Deep Brown & Gold'),
+        ('sale',     'Sale — Red & Orange'),
+    ]
+
+    badge_text    = models.CharField(_('badge text'), max_length=100, default='Limited Time Offer')
+    title         = models.CharField(_('title'), max_length=200)
+    subtitle      = models.TextField(_('subtitle'), max_length=500)
+    cta_text      = models.CharField(_('CTA button text'), max_length=100, default='Shop Now')
+    cta_url       = models.CharField(_('CTA URL'), max_length=500, default='/search/?sale=1')
+    emoji         = models.CharField(_('decorative emoji'), max_length=10, default='🪔')
+    discount_text = models.CharField(_('discount label (e.g. UP TO 40% OFF)'), max_length=50, blank=True)
+    theme         = models.CharField(_('colour theme'), max_length=20, choices=THEME_CHOICES, default='festive')
+    is_active     = models.BooleanField(_('active'), default=False)
+    start_date    = models.DateField(_('start date'), null=True, blank=True)
+    end_date      = models.DateField(_('end date'), null=True, blank=True)
+    created_at    = models.DateTimeField(auto_now_add=True)
+
+    THEME_GRADIENTS = {
+        'festive': 'linear-gradient(135deg, #D4AF37 0%, #C65D3B 60%, #A64A2A 100%)',
+        'summer':  'linear-gradient(135deg, #0D9488 0%, #D97706 80%)',
+        'monsoon': 'linear-gradient(135deg, #1E40AF 0%, #4338CA 60%, #312E81 100%)',
+        'winter':  'linear-gradient(135deg, #1A0E08 0%, #4A342A 60%, #D4AF37 100%)',
+        'sale':    'linear-gradient(135deg, #DC2626 0%, #EA580C 60%, #C2410C 100%)',
+    }
+
+    class Meta:
+        verbose_name = _('promo banner')
+        verbose_name_plural = _('promo banners')
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'{self.title} ({"active" if self.is_active else "inactive"})'
+
+    @property
+    def gradient(self):
+        return self.THEME_GRADIENTS.get(self.theme, self.THEME_GRADIENTS['festive'])
+
+    def save(self, *args, **kwargs):
+        # Deactivate all other banners when this one is activated
+        if self.is_active:
+            PromoBanner.objects.exclude(pk=self.pk).update(is_active=False)
+        super().save(*args, **kwargs)
+        from django.core.cache import cache
+        cache.delete('promo_banner_active')
+
+
 class ProductVariant(models.Model):
     """
     Product variant (e.g., Red - Large).

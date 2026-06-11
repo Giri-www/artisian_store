@@ -97,6 +97,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'apps.products.context_processors.categories',
+                'apps.products.context_processors.promo_banner',
                 'apps.orders.context_processors.cart',
                 'apps.wishlist.context_processors.wishlist_count',
                 'apps.notifications.context_processors.unread_notifications',

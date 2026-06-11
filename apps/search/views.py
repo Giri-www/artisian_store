@@ -27,7 +27,7 @@ def search_view(request):
                 .annotate(rank=SearchRank('search_vector', query))
                 .order_by('-rank')
                 .select_related('category')
-                .prefetch_related(Prefetch('images', queryset=ProductImage.objects.filter(is_primary=True)))
+                .prefetch_related(Prefetch('images', queryset=ProductImage.objects.order_by('-is_primary', 'order')))
             )
             if not products.exists():
                 from django.contrib.postgres.search import TrigramSimilarity
@@ -37,7 +37,7 @@ def search_view(request):
                     .filter(similarity__gt=0.2)
                     .order_by('-similarity')
                     .select_related('category')
-                    .prefetch_related(Prefetch('images', queryset=ProductImage.objects.filter(is_primary=True)))
+                    .prefetch_related(Prefetch('images', queryset=ProductImage.objects.order_by('-is_primary', 'order')))
                 )
         else:
             products = (
@@ -51,7 +51,7 @@ def search_view(request):
                     )
                 )
                 .select_related('category')
-                .prefetch_related(Prefetch('images', queryset=ProductImage.objects.filter(is_primary=True)))
+                .prefetch_related(Prefetch('images', queryset=ProductImage.objects.order_by('-is_primary', 'order')))
                 .order_by('-is_featured', '-created_at')
             )
 
@@ -98,7 +98,7 @@ def search_suggestions(request):
                 .annotate(rank=SearchRank('search_vector', query))
                 .order_by('-rank')
                 .only('name', 'slug', 'sale_price')
-                .prefetch_related(Prefetch('images', queryset=ProductImage.objects.filter(is_primary=True)))
+                .prefetch_related(Prefetch('images', queryset=ProductImage.objects.order_by('-is_primary', 'order')))
                 [:8]
             )
             if len(suggestions) < 5:
@@ -119,7 +119,7 @@ def search_suggestions(request):
                     name__icontains=q
                 )
                 .only('name', 'slug', 'sale_price')
-                .prefetch_related(Prefetch('images', queryset=ProductImage.objects.filter(is_primary=True)))
+                .prefetch_related(Prefetch('images', queryset=ProductImage.objects.order_by('-is_primary', 'order')))
                 .order_by('-is_featured')
                 [:8]
             )

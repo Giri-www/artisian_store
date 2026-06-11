@@ -392,35 +392,42 @@
 
 
 <!-- ═══════════════════════════════════════════
-   8. FESTIVE PROMO BANNER
+   8. FESTIVE PROMO BANNER  (dynamic — managed via Django admin)
 ═══════════════════════════════════════════ -->
+{% if promo_banner %}
 <section class="container-custom py-10">
   <div class="relative overflow-hidden rounded-4xl pattern-overlay"
-       style="background: linear-gradient(135deg, #D4AF37 0%, #C65D3B 60%, #A64A2A 100%);">
+       style="background: {{ promo_banner.gradient }};">
     <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full opacity-20" style="background: rgba(255,255,255,0.4);"></div>
     <div class="absolute -bottom-12 -left-12 w-48 h-48 rounded-full opacity-15" style="background: rgba(255,255,255,0.4);"></div>
     <div class="relative z-10 flex flex-col md:flex-row items-center gap-8 p-8 md:p-12">
       <div class="flex-1 text-center md:text-left">
         <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider mb-5">
           <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-          Limited Time Offer
+          {{ promo_banner.badge_text }}
         </span>
+        {% if promo_banner.discount_text %}
+        <div class="inline-block px-4 py-1 rounded-full bg-white/15 text-white font-black text-xl mb-3 border border-white/25">
+          {{ promo_banner.discount_text }}
+        </div>
+        {% endif %}
         <h2 class="font-display font-bold text-white mb-4"
             style="font-size: clamp(1.6rem, 3.5vw, 2.5rem); letter-spacing: -0.03em;">
-          Festive Season Sale
+          {{ promo_banner.title }}
         </h2>
         <p class="text-white/80 mb-7 text-base leading-relaxed max-w-md">
-          Up to 40% off on handloom sarees, terracotta, and festive jewellery. Authentic. Artisan-made.
+          {{ promo_banner.subtitle }}
         </p>
-        <a href="{% url 'search:search' %}?sale=1" class="btn-white btn-lg inline-flex">
-          Shop Festive Collection
+        <a href="{{ promo_banner.cta_url }}" class="btn-white btn-lg inline-flex">
+          {{ promo_banner.cta_text }}
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
         </a>
       </div>
-      <div class="text-8xl md:text-[9rem] animate-float select-none" aria-hidden="true">🪔</div>
+      <div class="text-8xl md:text-[9rem] animate-float select-none" aria-hidden="true">{{ promo_banner.emoji }}</div>
     </div>
   </div>
 </section>
+{% endif %}
 
 
 <!-- ═══════════════════════════════════════════

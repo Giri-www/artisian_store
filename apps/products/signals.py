@@ -22,8 +22,23 @@ def on_product_save(sender, instance, created, **kwargs):
     cache.delete(f'category_products_{instance.category_id}')
 
 
+@receiver(post_save, sender='products.ProductImage')
+@receiver(post_delete, sender='products.ProductImage')
+def on_product_image_change(sender, instance, **kwargs):
+    """Bust product listing caches when any image is uploaded or deleted."""
+    cache.delete(settings.CACHE_KEY_FEATURED_PRODUCTS)
+    cache.delete(settings.CACHE_KEY_HOME_NEW_ARRIVALS)
+    cache.delete(f'product_detail_{instance.product.slug}')
+
+
 @receiver(post_save, sender='products.Category')
 @receiver(post_delete, sender='products.Category')
 def on_category_change(sender, instance, **kwargs):
     """Invalidate navigation cache when categories change."""
     cache.delete(settings.CACHE_KEY_NAV_CATEGORIES)
+
+
+@receiver(post_save, sender='products.PromoBanner')
+def on_banner_change(sender, instance, **kwargs):
+    """Bust the promo banner cache whenever a banner is saved."""
+    cache.delete('promo_banner_active')

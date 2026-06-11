@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
-from .models import Category, Artisan, Product, ProductImage, ProductVariant
+from .models import Category, Artisan, Product, ProductImage, ProductVariant, PromoBanner
 
 
 class ProductImageInline(admin.TabularInline):
@@ -39,11 +39,18 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Artisan)
 class ArtisanAdmin(admin.ModelAdmin):
-    list_display = ['name', 'craft_type', 'city', 'state', 'years_of_experience', 'is_featured']
-    list_filter = ['state', 'is_featured']
+    list_display = ['name', 'craft_type', 'city', 'state', 'years_of_experience', 'is_featured', 'is_verified', 'photo_preview']
+    list_filter = ['state', 'is_featured', 'is_verified']
     search_fields = ['name', 'craft_type', 'city', 'state']
     prepopulated_fields = {'slug': ('name',)}
-    list_editable = ['is_featured']
+    list_editable = ['is_featured', 'is_verified']
+    readonly_fields = ['photo_preview']
+
+    def photo_preview(self, obj):
+        if obj.photo:
+            return format_html('<img src="{}" height="50" width="50" style="border-radius:50%;object-fit:cover;">', obj.photo.url)
+        return '—'
+    photo_preview.short_description = _('Photo')
 
 
 @admin.register(Product)
@@ -93,3 +100,32 @@ class ProductAdmin(admin.ModelAdmin):
 
     def get_queryset(self, request):
         return super().get_queryset(request).select_related('category', 'artisan')
+
+
+@admin.register(PromoBanner)
+class PromoBannerAdmin(admin.ModelAdmin):
+    list_display = ['title', 'theme', 'badge_text', 'discount_text', 'is_active', 'start_date', 'end_date', 'preview']
+    list_filter = ['is_active', 'theme']
+    list_editable = ['is_active', 'theme']
+    search_fields = ['title', 'subtitle', 'badge_text']
+
+    fieldsets = (
+        (_('Content'), {
+            'fields': ('badge_text', 'title', 'subtitle', 'discount_text', 'emoji', 'cta_text', 'cta_url')
+        }),
+        (_('Appearance'), {
+            'fields': ('theme',)
+        }),
+        (_('Scheduling'), {
+            'fields': ('is_active', 'start_date', 'end_date'),
+            'description': _('Leave start/end blank for always-on. Setting is_active=True deactivates all other banners.')
+        }),
+    )
+
+    def preview(self, obj):
+        return format_html(
+            '<span style="padding:3px 10px; border-radius:12px; font-size:11px; font-weight:600; '
+            'background:{}; color:white;">{}</span>',
+            obj.gradient, obj.title[:30]
+        )
+    preview.short_description = _('Preview')
